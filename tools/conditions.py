@@ -44,7 +44,7 @@ def table(rows, off, first, last):
     while d <= last:
         for i, (_, h0, h1) in enumerate(SITS):
             b = D(d.year, d.month, d.day); ts = [b + T(hours=h) for h in range({0: 6, 1: 10, 2: 15}[i], {0: 10, 1: 15, 2: 18}[i])]
-            t, s, p = avg(ts, "t"), avg(ts, "s"), avg(ts, "p"); p0 = avg([x - T(hours=6) for x in ts], "p")
+            t, s, p = avg(ts, "t"), avg(ts, "s"), avg(ts, "p"); p0 = avg([x - T(hours=24) for x in ts], "p")  # a full day back, so the normal afternoon dip does not count as falling
             u = [(H[x]["s"] * math.sin(math.radians(H[x]["d"])), H[x]["s"] * math.cos(math.radians(H[x]["d"]))) for x in ts if x in H and H[x]["d"] is not None and H[x]["s"]]
             wd = math.degrees(math.atan2(sum(a for a, _ in u), sum(b for _, b in u))) % 360 if u else None
             n = avg([b + T(hours=h) - T(days=k) for h in range({0: 6, 1: 10, 2: 15}[i], {0: 10, 1: 15, 2: 18}[i]) for k in range(1, 11)], "t")
@@ -69,7 +69,7 @@ def rates(X, k, hl):  # recent rate at this camera and sit, using earlier days o
     return np.array(out)
 logit = lambda p: np.log(p / (1 - p)); sig = lambda z: 1 / (1 + np.exp(-z))
 GROUPS = {"Wind direction": lambda x: [math.sin(math.radians(x["wd"])), math.cos(math.radians(x["wd"]))], "Wind speed": lambda x: [(x["s"] - 6) / 4], "Pressure": lambda x: [(x["p"] - 30.1) / .15],
-          "Pressure change": lambda x: [x["dp"] / .06], "Moon": lambda x: [(x["moon"] - .5) / .35], "Temperature": lambda x: [x["dt"] / 9], "Rain": lambda x: [float(x["rain"] > .02)]}
+          "Pressure change": lambda x: [x["dp"] / .12], "Moon": lambda x: [(x["moon"] - .5) / .35], "Temperature": lambda x: [x["dt"] / 9], "Rain": lambda x: [float(x["rain"] > .02)]}
 def design(X, gs): return np.array([[v for g in gs for v in GROUPS[g](x)] for x in X]).reshape(len(X), -1)
 def fit(A, off, y, lam):  # ridge logistic: recent rate goes in as is, weather can only nudge it
     B = np.hstack([np.ones((len(A), 1)), A]); w = np.zeros(B.shape[1]); P = np.diag([.01] + [lam] * A.shape[1])
@@ -89,7 +89,7 @@ def boot(diff, days, n=2000):
     return np.percentile(s[i].sum(1) / c[i].sum(1), [2.5, 97.5])
 BINS = {"Wind direction": (W8, lambda x: int(((x["wd"] + 22.5) % 360) // 45)), "Wind speed": (["Under 5 mph", "5 to 10 mph", "Over 10 mph"], lambda x: 0 if x["s"] < 5 else 1 if x["s"] <= 10 else 2),
         "Barometric pressure": (["Low (under 30.0)", "Middle (30.0 to 30.2)", "High (over 30.2)"], lambda x: 0 if x["p"] < 30.0 else 1 if x["p"] <= 30.2 else 2),
-        "Pressure change": (["Falling", "Steady", "Rising"], lambda x: 0 if x["dp"] < -.03 else 1 if x["dp"] <= .03 else 2),
+        "Pressure change": (["Dropped hard", "Falling", "Steady", "Rising", "Jumped"], lambda x: 0 if x["dp"] < -.15 else 1 if x["dp"] < -.05 else 2 if x["dp"] <= .05 else 3 if x["dp"] <= .15 else 4),
         "Moon": (["Dark (under 1/3 lit)", "Half", "Bright (over 2/3 lit)"], lambda x: 0 if x["moon"] < 1 / 3 else 1 if x["moon"] <= 2 / 3 else 2),
         "Temperature": (["Colder than usual", "About usual", "Warmer than usual"], lambda x: 0 if x["dt"] < -6 else 1 if x["dt"] <= 6 else 2), "Rain": (["Dry", "Rain"], lambda x: int(x["rain"] > .02))}
 LAM, HL = 400, 7  # in testing weather never beat recent activity, so it may only nudge the number

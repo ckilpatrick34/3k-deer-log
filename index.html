@@ -210,7 +210,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       </label>
       <label>Wind speed, mph<input id="p_ws" type="number" inputmode="numeric" placeholder="Any"></label>
       <label>Pressure, inches<input id="p_pr" type="number" step="0.01" inputmode="decimal" placeholder="Any"></label>
-      <label>Pressure is<select id="p_tr"><option value="">Any</option><option value="-0.06">Falling</option><option value="0">Steady</option><option value="0.06">Rising</option></select></label>
+      <label>Pressure since yesterday<select id="p_tr"><option value="">Any</option><option value="-0.2">Dropped hard (over 0.15)</option><option value="-0.1">Falling</option><option value="0">Steady</option><option value="0.1">Rising</option><option value="0.2">Jumped (over 0.15)</option></select></label>
       <label>Temp °F<input id="p_temp" type="number" inputmode="numeric" placeholder="Any"></label>
       <label>Rain<select id="p_rn"><option value="">No</option><option value="1">Yes</option></select></label>
     </form>
@@ -336,12 +336,13 @@ const era=n=>(profiles[n]||{}).era||"dec";
 function badWinds(){try{return JSON.parse(localStorage.getItem("badWinds")||"{}")||{}}catch{return{}}}
 function terms(c){const R=Math.PI/180,x=[];
   if(c.wd!=null)x.push(["wind",[Math.sin(c.wd*R),Math.cos(c.wd*R)],0]);if(c.ws!=null)x.push(["wind speed",[(c.ws-6)/4],2]);if(c.p!=null)x.push(["pressure",[(c.p-30.1)/.15],3]);
-  if(c.dp!=null)x.push(["pressure change",[c.dp/.06],4]);if(c.moon!=null)x.push(["moon",[(c.moon-.5)/.35],5]);if(c.t!=null)x.push(["temperature",[(c.t-model.usual_temp[c.sit])/9],6]);x.push(["rain",[c.rain?1:0],7]);return x}
+  if(c.dp!=null)x.push(["pressure change",[c.dp/.12],4]);if(c.moon!=null)x.push(["moon",[(c.moon-.5)/.35],5]);if(c.t!=null)x.push(["temperature",[(c.t-model.usual_temp[c.sit])/9],6]);x.push(["rain",[c.rain?1:0],7]);return x}
 function chance(k,cam,c){const f=model.fit[k],p0=model.now[k][cam][c.sit];const parts=terms(c).map(([n,v,o])=>[n,v.reduce((a,z,i)=>a+z*f.w[o+i],0)]);
   const w=Math.max(-f.cap,Math.min(f.cap,parts.reduce((a,z)=>a+z[1],0)));const base=sg(lg(p0)+f.b);return{p:sg(lg(p0)+f.b+w),base,parts}}
 function rankStands(c){const bad=badWinds(),w=c.wd==null?null:deg2c(c.wd);
   return model.cams.map(cam=>{const d=chance("deer",cam,c),b=chance("buck",cam,c);return{cam,deer:d.p,buck:b.p,base:d.base,parts:d.parts,no:!!w&&(bad[cam]||[]).includes(w)}}).sort((a,b)=>a.no-b.no||b.deer-a.deer)}
-const binsOf=c=>[c.wd==null?null:Math.floor(((c.wd+22.5)%360)/45),c.ws==null?null:c.ws<5?0:c.ws<=10?1:2,c.p==null?null:c.p<30?0:c.p<=30.2?1:2,c.dp==null?null:c.dp<-.03?0:c.dp<=.03?1:2,c.moon==null?null:c.moon<1/3?0:c.moon<=2/3?1:2,c.t==null?null:(d=>d<-6?0:d<=6?1:2)(c.t-model.usual_temp[c.sit]),c.rain?1:0];
+const dpBin=d=>d<-.15?0:d<-.05?1:d<=.05?2:d<=.15?3:4;
+const binsOf=c=>[c.wd==null?null:Math.floor(((c.wd+22.5)%360)/45),c.ws==null?null:c.ws<5?0:c.ws<=10?1:2,c.p==null?null:c.p<30?0:c.p<=30.2?1:2,c.dp==null?null:dpBin(c.dp),c.moon==null?null:c.moon<1/3?0:c.moon<=2/3?1:2,c.t==null?null:(d=>d<-6?0:d<=6?1:2)(c.t-model.usual_temp[c.sit]),c.rain?1:0];
 const past=(f)=>model.sits.filter(f),mean=(a,i)=>a.length?a.reduce((t,r)=>t+r[i],0)/a.length:null;
 // One buck's record in one sit, shooting light only: days he showed out of days in his season
 function oddsFor(wi){const res=[],hv=harvestedNames();
@@ -364,7 +365,7 @@ function planner(){if(!model)return;const c=planCond(),rk=rankStands(c);
   $("planTrust").textContent=`${trust()} Wind, pressure, moon and temperature did not make the forecast any better in that test, so they only move a number by a few points. Named bucks only count visits where he could be recognized. Always check that the wind is safe for your stand.`;
 }
 function fillPlan(){if(!fc||!$("p_date").value)return;const c=sitCond($("p_date").value,+$("p_win").value);if(!c)return;
-  $("p_wind").value=c.wd==null?"":deg2c(c.wd);$("p_ws").value=c.ws==null?"":Math.round(c.ws);$("p_pr").value=c.p==null?"":c.p.toFixed(2);$("p_tr").value=c.dp==null?"":c.dp<-.03?"-0.06":c.dp<=.03?"0":"0.06";$("p_temp").value=c.t==null?"":Math.round(c.t);$("p_rn").value=c.rain?"1":""}
+  $("p_wind").value=c.wd==null?"":deg2c(c.wd);$("p_ws").value=c.ws==null?"":Math.round(c.ws);$("p_pr").value=c.p==null?"":c.p.toFixed(2);$("p_tr").value=c.dp==null?"":["-0.2","-0.1","0","0.1","0.2"][dpBin(c.dp)];$("p_temp").value=c.t==null?"":Math.round(c.t);$("p_rn").value=c.rain?"1":""}
 
 // ---- Location, sun times, shooting light ----
 const DEF_LOC={lat:32.855,lon:-90.406,label:"Yazoo City, MS"};
@@ -399,10 +400,10 @@ async function loadForecast(){$("fcLoc").textContent=LOC.label;try{fc=await getF
   renderForecast();hero();fillPlan();planner()}
 // Average weather over the hours of one sit, the same hours the record uses
 function sitCond(day,sit){if(!fc)return null;const [a,b]=[[6,10],[10,15],[15,18]][sit],at=h=>{const d=new Date(day+"T00:00");d.setHours(h);return fc.h[`${dayKey(d)}T${String(d.getHours()).padStart(2,"0")}`]},hs=[];for(let h=a;h<b;h++)hs.push(at(h));const g=hs.filter(Boolean);if(!g.length)return null;
-  const av=(l,k)=>{const v=l.filter(x=>x&&x[k]!=null).map(x=>x[k]);return v.length?v.reduce((p,q)=>p+q,0)/v.length:null},bf=[];for(let h=a-6;h<b-6;h++)bf.push(at(h));const p=av(g,"p"),p0=av(bf,"p"),R=Math.PI/180;
+  const av=(l,k)=>{const v=l.filter(x=>x&&x[k]!=null).map(x=>x[k]);return v.length?v.reduce((p,q)=>p+q,0)/v.length:null},bf=[];for(let h=a-24;h<b-24;h++)bf.push(at(h));const p=av(g,"p"),p0=av(bf,"p"),R=Math.PI/180;
   const w=g.filter(x=>x.wd!=null),wd=w.length?(Math.atan2(w.reduce((t,x)=>t+x.ws*Math.sin(x.wd*R),0),w.reduce((t,x)=>t+x.ws*Math.cos(x.wd*R),0))/R+360)%360:null,date=new Date(day+"T12:00");
   return{sit,wd,ws:av(g,"ws"),t:av(g,"t"),p,dp:p!=null&&p0!=null?p-p0:null,rain:g.some(x=>x.rn),moon:moonIll(date)/100,date,day}}
-const wxLine=c=>[c.wd==null?"":`${deg2c(c.wd)} wind ${Math.round(c.ws)} mph`,c.t==null?"":`${Math.round(c.t)}°F`,c.p==null?"":`${c.p.toFixed(2)} in ${c.dp==null?"":c.dp<-.03?"falling":c.dp<=.03?"steady":"rising"}`,c.rain?"rain":""].filter(Boolean).join(" · ");
+const wxLine=c=>[c.wd==null?"":`${deg2c(c.wd)} wind ${Math.round(c.ws)} mph`,c.t==null?"":`${Math.round(c.t)}°F`,c.p==null?"":`${c.p.toFixed(2)} in ${c.dp==null?"":["dropped hard since yesterday","falling","steady","rising","jumped since yesterday"][dpBin(c.dp)]}`,c.rain?"rain":""].filter(Boolean).join(" · ");
 function upcoming(){const out=[],now=new Date();for(let k=0;k<4;k++){const d=new Date(now);d.setHours(12,0,0,0);d.setDate(d.getDate()+k);const day=dayKey(d),su=sunFor(d);
   [[0,new Date(day+"T10:00")],[2,new Date(+su.set+18e5)]].forEach(([sit,end])=>out.push({day,date:d,sit,past:now>end,c:sitCond(day,sit)||{sit,wd:null,ws:null,t:null,p:null,dp:null,rain:false,moon:moonIll(d)/100,date:d,day,bare:true}}))}return out}
 function hero(){if(!model)return;const n=upcoming().find(x=>!x.past);if(!n)return;const rk=rankStands(n.c),b=rk[0],su=sunFor(n.date),today=n.day===dayKey(new Date()),when=today?(n.sit===2?"This evening":"This morning"):n.date.toLocaleDateString(undefined,{weekday:"long"})+(n.sit===2?" evening":" morning");
