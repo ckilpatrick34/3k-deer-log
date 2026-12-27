@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3K Deer Log</title>
+<title>3K Deer Log</title><meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -147,99 +147,24 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:640px){.audit-grid{grid-template-columns:1fr}}
 </style>
 </head><body>
-
 <div class="wrap">
-  <header class="masthead">
-    <div><p class="brand">3K Property</p><h1>Deer Log</h1><p id="gen"></p><p id="photoAuditUpdated">Loading photo audit…</p></div>
-    <div class="controls">
-      <label for="propertyFilter">Location</label>
-      <select id="propertyFilter">
-        <option value="">All locations</option>
-        <option value="camp">Camp</option>
-        <option value="starkville">Starkville</option>
-      </select>
-    </div>
-  </header>
-  <nav class="nav" aria-label="Deer Log">
-    <a href="#overview">Overview</a>
-    <a href="#recentPhotos">Photos</a>
-    <a href="#sightings">Historical log</a>
-    
-    <a href="#patterns">Historical patterns</a>
-    <a href="#planner">Planner</a>
-    <a href="#harvest">Harvest</a>
-  </nav>
+  <header class="masthead"><div><p class="brand">3K Property</p><h1>Deer Log</h1><p id="gen">Loading…</p></div></header>
+  <nav class="nav" aria-label="Deer Log"><a href="#overview">Overview</a><a href="#recentPhotos">Photos</a><a href="#sightings">Sighting log</a><a href="#patterns">Patterns</a><a href="#planner">Planner</a><a href="#harvest">Harvest</a></nav>
   <main>
   <section data-page="overview">
     <div class="pagehead"><h2>Buck activity</h2></div>
     <div class="metrics" id="overviewMetrics"></div>
-    <section class="card"><h2>Recent buck profiles</h2>
-      <p class="note" id="recentBuckNote">Loading the recent photo review…</p>
-    <p class="note">November 21–26 Reveal intake: 1,192 distinct photos downloaded. See Photos for camera coverage and published review counts.</p>
-      <div class="bucks" id="recentBuckRoster"></div><h3>Latest reviewed encounters</h3><p class="note">Grouped by camera and a 30-minute gap. Probable identity links remain provisional.</p><div id="auditEncounters"></div>
-    </section>
-    <details class="card"><summary>Historical profiles</summary><p class="note">Earlier log estimates and names; current evidence-backed references are above.</p><div class="bucks" id="bucks"></div></details>
-    <details class="card"><summary>Earlier profile suggestions</summary><p class="note" id="buckReviewSummary"></p><div class="bucks" id="buckCandidates"></div></details>
+    <section class="card"><h2>Buck profiles</h2>
+      <p class="note">Matched from December photos only, biggest first. Names are new, because these bucks haven't been checked against the older ones. Scores are gross inches judged from photos, so a real tape could land outside the range. Rough means part of the number is assumed.</p>
+      <div class="bucks" id="bucks"></div></section>
   </section>
   <section data-page="recentPhotos" hidden>
-    <div class="pagehead"><h2>Photo audit</h2></div>
-    <section class="card" aria-labelledby="revealCoverageTitle">
-      <h3 id="revealCoverageTitle">Reveal photo coverage · November 21–26</h3>
-      <p class="note">Each cell shows verified new downloads / photos in the published review gallery. These are different sets. New downloads still need visual review, and zero downloads does not indicate an empty camera.</p>
-      <div class="tablewrap">
-        <table>
-          <thead><tr><th scope="col">Camera</th><th scope="col">Nov 21</th><th scope="col">Nov 22</th><th scope="col">Nov 23</th><th scope="col">Nov 24</th><th scope="col">Nov 25</th><th scope="col">Nov 26</th></tr></thead>
-          <tbody>
-          <tr><th scope="row">Cdub</th><td>140 / 0</td><td>72 / 0</td><td>0 / 0</td><td>74 / 8</td><td>106 / 0</td><td>1 / 0</td></tr>
-          <tr><th scope="row">Coyote</th><td>0 / 0</td><td>0 / 0</td><td>101 / 0</td><td>0 / 213</td><td>0 / 0</td><td>0 / 0</td></tr>
-          <tr><th scope="row">Grain Bin</th><td>0 / 0</td><td>19 / 0</td><td>43 / 0</td><td>39 / 68</td><td>22 / 0</td><td>0 / 0</td></tr>
-          <tr><th scope="row">Hog stand</th><td>8 / 0</td><td>2 / 0</td><td>23 / 0</td><td>50 / 50</td><td>76 / 0</td><td>46 / 0</td></tr>
-          <tr><th scope="row">SOR</th><td>0 / 0</td><td>0 / 0</td><td>83 / 0</td><td>0 / 82</td><td>0 / 0</td><td>2 / 0</td></tr>
-          <tr><th scope="row">Starkville</th><td>9 / 0</td><td>50 / 0</td><td>49 / 0</td><td>37 / 41</td><td>102 / 0</td><td>38 / 0</td></tr>
-          </tbody>
-          <tfoot>
-            <tr><th scope="row">Total downloaded / published</th><td>157 / 0</td><td>143 / 0</td><td>299 / 0</td><td>200 / 462</td><td>306 / 0</td><td>87 / 0</td></tr>
-            <tr><th scope="row">Reveal results observed</th><td>Unverified</td><td>Unverified</td><td>Unverified</td><td>Unverified</td><td>306</td><td>87</td></tr>
-          </tfoot>
-        </table>
-      </div>
-      <p class="note">November 26 is a snapshot of the camera feed at export time. Buck identities are kept provisional until clear rack views support a match.</p>
-    </section>
-    <p class="note" id="auditStatus" role="status">Loading the photo review…</p>
-    <p class="note">November 21–26 Reveal intake: 1,192 distinct photos downloaded. See Photos for camera coverage and published review counts.</p>
-    <div class="sighting-tools">
-      <label>Showing<select id="auditMode"><option value="bucks">Developed racks</option><option value="assigned">Matched frames</option><option value="all">All reviewed wildlife photos</option></select></label>
-      <label>Buck<select id="auditName"><option value="">All identities</option></select></label>
-      <label>Date<select id="auditDate"><option value="">All reviewed dates</option></select></label>
-    </div>
-    <div class="review-toolbar"><button id="auditPrev" type="button">Previous</button><button id="auditNext" type="button">Next</button><span id="auditPosition" role="status"></span></div>
-    <div id="auditGrid" class="audit-grid"></div>
+    <div class="pagehead"><h2>Photos</h2></div>
+    <p class="note">One picture from most buck visits, newest first. The same buck can show up more than once.</p>
+    <div class="sighting-tools"><label>Buck<select id="photoBuck"><option value="">All bucks</option><option value="@none">Unknown bucks</option></select></label><label>Camera<select id="photoCam"><option value="">All cameras</option></select></label><label>Date<select id="photoDay"><option value="">All dates</option></select></label></div>
+    <div class="review-toolbar"><button id="photoPrev" type="button">Previous</button><button id="photoNext" type="button">Next</button><span id="photoPos" role="status"></span></div>
+    <div id="photoGrid" class="audit-grid"></div>
   </section>
-  <section data-page="buckReview" hidden>
-  <section class="card" id="buckReview">
-    <div class="pagehead"><h2>Review buck matches</h2><span id="reviewCount"></span></div>
-    <p class="note">Confirm a match, pick another buck, or mark the encounter unknown. Named-buck stats count confirmed sightings.</p>
-    <div class="review-toolbar">
-      <label for="reviewStatus">Show</label>
-      <select id="reviewStatus"><option value="pending">Needs review</option><option value="reviewed">Reviewed</option><option value="all">All candidates</option></select>
-      <label for="reviewBuck">Buck</label>
-      <select id="reviewBuck"><option value="">All names</option></select>
-      <label for="reviewPeriod">Dates</label>
-      <select id="reviewPeriod"><option value="">All dates</option><option value="recent">Nov 7–18</option><option value="older">Before Nov 7</option></select>
-      <button id="reviewPrev" type="button">Previous</button>
-      <button id="reviewNext" type="button">Next</button>
-      <span id="reviewPosition"></span>
-    </div>
-    <div id="reviewSighting"></div>
-    <div class="review-toolbar">
-      <button id="reviewExport" type="button" disabled>Download corrections</button>
-      <a href="https://github.com/ckilpatrick34/3k-deer-log/edit/main/buck-corrections.json">Publish on GitHub</a>
-    </div>
-    <p class="note">Draft corrections preview here on this browser. To share them, replace the GitHub corrections file with the downloaded JSON and commit it.</p>
-    <p class="note" id="reviewMessage" role="status"></p>
-  </section>
-  </section>
-
   <section data-page="planner" hidden>
   <section class="card" id="fcCard">
     <div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between">
@@ -253,7 +178,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <section class="card" id="planCard">
     <div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between">
       <h2>Hunt planner</h2>
-      <span class="note" style="color:var(--muted);font-size:13px">Enter the sit you're planning. Bucks are ranked by how often they've shown up under conditions like these.</span>
+      <span class="note" style="color:var(--muted);font-size:13px">Enter the sit you're planning. Stands are ranked by how often any buck showed there in shooting light.</span>
     </div>
     <form class="entry" id="plan" onsubmit="return false">
       <label>Date<input id="p_date" type="date"></label>
@@ -271,11 +196,10 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <thead><tr><th>Buck</th><th>Est. score</th><th>Odds he's on camera this sit</th><th>Best stand</th><th>Why</th></tr></thead>
       <tbody id="planRows"></tbody>
     </table></div>
-    <p class="note">Odds are rough. Each buck's sighting rate is scaled up or down by how much more or less often he's been seen in that time window, wind, temperature and moon phase than deer overall. Wind and temperature are one regional reading, not one per stand, so check your own stand's wind before you go. These get sharper as more days are logged.</p>
+    <p class="note">Treat these as a lean, not a promise. An evening-only version of this stand ranking was tested on December 17 to 25: its top pick had a buck on 4 of 9 evenings, about the same as picking a camera at random. Named-buck odds are rougher still, because most named bucks have only one to four matched visits. Check the wind at your own stand.</p>
   </section>
 
   </section>
-
   <section data-page="patterns" hidden>
     <div class="pagehead"><h2>Movement patterns</h2><div class="controls">
       <label for="patternDeerFilter">Showing</label>
@@ -289,8 +213,8 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     </div>
     <div class="card"><h2>By camera</h2><div id="camChart"></div></div>
     <div class="card"><h2>Moon phase</h2><p class="note">Worked out from each photo's date.</p><div id="moonChart"></div></div>
-    <div class="card"><h2>Wind direction</h2><p class="note">Copy it from the Reveal photo details or your wind sensor.</p><div id="windChart"></div></div>
-    <div class="card"><h2>Temperature</h2><p class="note">From the temperature on the photo strip.</p><div id="tempChart"></div></div>
+    <div class="card"><h2>Wind direction</h2><p class="note">From the weather saved with each photo.</p><div id="windChart"></div></div>
+    <div class="card"><h2>Temperature</h2><p class="note">From the weather saved with each photo.</p><div id="tempChart"></div></div>
   </section>
 
   <section class="grid">
@@ -314,7 +238,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     </div>
     <div class="card wide">
       <h2>Buck calendar · last 30 days</h2>
-      <p class="note">Each square is a day the buck was on camera. Orange means at least one visit in shooting light; green means dark only.</p>
+      <p class="note">Each square is a day the buck was on camera. Dark green means at least one visit in shooting light; lighter green means dark only.</p>
       <div class="tablewrap" id="calChart"></div>
     </div>
   </section>
@@ -330,16 +254,16 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <div class="tablewrap"><table>
       <thead><tr><th>Date</th><th>Hunter</th><th>Stand</th><th>Animal</th><th>Buck</th><th>Points</th><th>Weight</th><th>Score</th><th>Notes</th></tr></thead>
       <tbody id="harvRows"></tbody></table></div>
-    <p class="note">A buck logged here is marked harvested on his card and drops out of the planner, forecast and hit list.</p>
+    <p class="note">Tell Claude about a harvest and it goes here. That buck then drops out of the planner.</p>
   </section>
 
   </section>
   <section data-page="sightings" hidden>
   <section class="card">
-    <div class="pagehead"><h2>Historical sighting log</h2></div><p class="note">Earlier log entries are preserved here. Use Photos and the reviewed encounters on Overview for the rebuilt archive.</p>
+    <div class="pagehead"><h2>Sighting log</h2></div><p class="note">Photos at one camera within 30 minutes count as one visit. A visit with two bucks, or a buck and does, gets a row for each. Doe means no antlers showed, so a few could be fawns or bucks that already shed.</p>
     <div class="sighting-tools">
       <label>Deer<select id="deerFilter"><option value="">All deer</option></select></label>
-      <label>Dates<select id="sightingPeriod"><option value="">All dates</option><option value="recent">Nov 7–18</option><option value="older">Before Nov 7</option></select></label>
+      <label>Dates<select id="sightingPeriod"><option value="">All December</option><option value="7">Last 7 days</option><option value="3">Last 3 days</option></select></label>
       <label>Camera<select id="sightingCamera"><option value="">All cameras</option></select></label>
     </div>
     <div class="review-toolbar"><button id="sightingPrev" type="button">Previous</button><button id="sightingNext" type="button">Next</button><span id="sightingPosition" role="status"></span></div>
@@ -351,9 +275,9 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   </section>
   </main>
 </div>
-
 <script>
-let db=null, col=null, all=[], filter="", profiles={};
+
+let all=[], filter="", profiles={};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -407,10 +331,18 @@ function oddsFor(date,wi,wind,temp){
     res.push({name,prof:profiles[name]||{},prob,lam,stand,why:why.sort((a,b)=>Math.abs(Math.log(b[1]))-Math.abs(Math.log(a[1]))).slice(0,2).map(w=>w[0]),n:rs.length,inWin:inWin.length});
   });
   res.sort((a,b)=>b.prob-a.prob);
-  // stands: sum of each buck's odds at the stand he uses in this window, weighted toward bigger bucks
-  const st=new Map();res.forEach(r=>{if(!r.stand||!r.inWin)return;const s=st.get(r.stand)||{w:0,b:[]};s.w+=r.lam*((r.prof.score_high||100)/100);s.b.push(r);st.set(r.stand,s)});
-  const stands=[...st.entries()].sort((a,b)=>b[1].w-a[1].w);
+  const stands=standOdds(wi);
   return{res,stands,cond,days};
+}
+// Chance of any buck at each camera in this window during shooting light: share of the days that camera worked, newer days counting more
+function standOdds(wi){
+  const latest=all.reduce((a,r)=>r._d>a?r._d:a,new Date(0)),end=new Date(latest);end.setHours(12,0,0,0);
+  const seen=new Set(all.filter(r=>r.kind==="Buck"&&winOf(r._d.getHours())===wi&&legal(r._d)).map(r=>r.camera+dayKey(r._d)));
+  const first=all.reduce((a,r)=>r._d<a?r._d:a,latest),cams=[...new Set(all.map(r=>r.camera))],raw=[];
+  cams.forEach(c=>{let w=0,b=0,n=0,h=0;for(let k=0;;k++){const d=new Date(end);d.setDate(d.getDate()-k);if(dayKey(d)<dayKey(first))break;
+    const key=dayKey(d);if((offDays[c]||[]).includes(key))continue;const g=.5**(k/7),hit=seen.has(c+key);w+=g;n++;if(hit){b+=g;h++}}raw.push({c,w,b,n,h})});
+  const W=raw.reduce((a,x)=>a+x.w,0),base=W?raw.reduce((a,x)=>a+x.b,0)/W:0;
+  return raw.map(x=>[x.c,{prob:(x.b+2*base)/(x.w+2),n:x.n,h:x.h}]).sort((a,b)=>b[1].prob-a[1].prob);
 }
 const pct=p=>p>=.995?"99%+":p<.01?"<1%":Math.round(p*100)+"%";
 function planner(){
@@ -419,7 +351,7 @@ function planner(){
   const {res,stands,cond,days}=oddsFor(date,wi,$("p_wind").value,$("p_temp").value);
   $("planNote").textContent=`${cond.moon} on ${date.toLocaleDateString(undefined,{month:"short",day:"numeric"})}. Based on ${all.length} sightings over ${days} days.`;
   $("planRows").innerHTML=res.length?res.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td class="num">${r.prof.score_high?`${esc(r.prof.score_low)}–${esc(r.prof.score_high)}″`:"—"}</td><td class="num"><span class="pill${r.prob>=.25?" hot":""}">${pct(r.prob)}</span></td><td>${esc(r.stand||"—")}${r.inWin?"":` <span style="color:var(--muted)">(never seen this window)</span>`}</td><td style="white-space:normal;min-width:220px">${r.why.map(esc).join("; ")}</td></tr>`).join(""):'<tr><td colspan="5" class="empty">No confirmed buck sightings yet.</td></tr>';
-  $("planStands").innerHTML=stands.slice(0,3).map(([cam,s],i)=>`<div class="buck" style="cursor:default"><div class="eyebrow">${i===0?"Best stand":"Next best"}</div><h3>${esc(cam)}</h3><p class="note" style="margin:0;font-size:13px;color:var(--muted)">${s.b.sort((a,b)=>b.prob-a.prob).slice(0,3).map(b=>`${esc(b.name)} ${pct(b.prob)}`).join(" · ")}</p></div>`).join("");
+  $("planStands").innerHTML=stands.slice(0,3).map(([cam,s],i)=>`<div class="buck" style="cursor:default"><div class="eyebrow">${i===0?"Best stand":"Next best"}</div><h3>${esc(cam)}</h3><p class="note" style="margin:0;font-size:13px;color:var(--muted)">About ${pct(s.prob)} chance of a buck on camera in shooting light. A buck showed on ${s.h} of ${s.n} days it worked.</p></div>`).join("");
 }
 
 // ---- Location, sun times, shooting light ----
@@ -463,20 +395,20 @@ function renderForecast(){
       const p=H.surface_pressure[i],p0=i>=6?H.surface_pressure[i-6]:null;
       const trend=p0==null?"":p-p0>1?"rising":p-p0<-1?"falling":"steady";
       const o=oddsFor(date,wi,wd,t);
-      const score=o.res.reduce((a,r)=>a+r.lam*((r.prof.score_high||100)/100),0);
+      const score=o.stands[0]?o.stands[0][1].prob:0;
       const past=new Date(`${day}T${String(h+3).padStart(2,"0")}:00`)<now;
       const sit={k,lab,wi,day,t,deg,wd,ws,rain,inHg:(p*.02953).toFixed(2),trend,o,score,past};
       if(!past&&(!best||score>best.score))best=sit;return sit}).filter(Boolean);
     days.push({k,day,date,rise,set,sits});
   }
-  $("fcNote").textContent=best?`Best sit of the next 3 days: ${best.date?"":""}${new Date(best.day+"T12:00").toLocaleDateString(undefined,{weekday:"long"})} ${best.lab.toLowerCase()}${best.o.stands[0]?` at ${best.o.stands[0][0]}`:""}. Odds use each buck's history under the forecast wind, temperature, time and moon.`:"";
+  $("fcNote").textContent=best?`Best sit of the next 3 days: ${best.date?"":""}${new Date(best.day+"T12:00").toLocaleDateString(undefined,{weekday:"long"})} ${best.lab.toLowerCase()}${best.o.stands[0]?` at ${best.o.stands[0][0]}`:""}. The stand comes from how often any buck showed there in shooting light, newer days counting more. Check that the wind is safe for the stand.`:"";
   $("fcDays").innerHTML=days.map(d=>`<div class="fcday${best&&best.k===d.k?" top":""}">
     <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h3>${d.date.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}</h3>${best&&best.k===d.k?'<span class="pill hot">best day</span>':""}</div>
     <div class="meta">Shooting light ${fmtT(new Date(d.rise-18e5))} – ${fmtT(new Date(+d.set+18e5))} · ${moonPhase(d.date)} moon, ${moonIll(d.date)}% lit</div>
     ${d.sits.map(s=>{const top=s.o.res.filter(r=>r.inWin).slice(0,3);const st=s.o.stands[0];return `<div class="sit${s.past?" past":""}">
       <div class="eyebrow">${s.lab}${best===s?" · best sit":""}${s.past?" · over":""}</div>
       <div class="wx"><span class="arrow" style="transform:rotate(${s.deg}deg)" aria-hidden="true">↓</span>${s.wd} ${s.ws} mph · ${s.t}°F${s.rain!=null?` · ${s.rain}% rain`:""} · ${s.inHg} in ${s.trend}</div>
-      <div>Best stand: <b>${esc(st?st[0]:"—")}</b></div>
+      <div>Best stand: <b>${esc(st?st[0]:"—")}</b>${st?` · ${pct(st[1].prob)} buck`:""}</div>
       <div style="color:var(--muted)">${top.length?top.map(r=>`${esc(r.name)} ${pct(r.prob)}`).join(" · "):"No named bucks seen in this window yet"}</div>
       <button type="button" data-plan="${s.day}|${s.wi}|${s.wd}|${s.t}">Open in planner</button></div>`}).join("")}
   </div>`).join("");
@@ -516,7 +448,7 @@ function rutChart(rows){
   el.innerHTML=s+"</svg>";
   const share=ws=>{const l=ws.reduce((a,w)=>a+w[1].l,0),t=ws.reduce((a,w)=>a+w[1].l+w[1].n,0);return t?Math.round(l/t*100):null};
   const a=share(weeks.slice(-2)),b=share(weeks.slice(0,Math.max(1,weeks.length-2)));
-  $("rutNote").textContent=a!=null&&b!=null?`For the current selection, ${a}% of sightings in the last 2 weeks were in shooting light, against ${b}% before that. A rising share means more daylight movement as the rut builds.`:"Sightings each week, split by shooting light and dark.";
+  $("rutNote").textContent=a!=null&&b!=null?`For the current selection, ${a}% of sightings in the last 2 weeks were in shooting light, against ${b}% before that.`:"Sightings each week, split by shooting light and dark.";
 }
 function heatChart(rows){
   const el=$("heatChart"),cams=count(rows,r=>r.camera).map(c=>c[0]);if(!cams.length){el.innerHTML='<div class="empty">No data yet</div>';return}
@@ -536,34 +468,9 @@ function calChart(){
 
 
 // ---- Hogs and predators (kept out of the deer stats) ----
-const NONDEER=new Set(["Hog","Predator"]);
-let hogs=[],preds=[],harvests=[];
+const NONDEER=new Set(["Hog","Other"]);
+let harvests=[],photos=[],offDays={};
 const harvestedNames=()=>{const m=new Map();harvests.forEach(h=>{if(h.kind==="Buck"&&h.name)m.set(h.name,h.date)});return m};
-function bars(el,vals,labs,every){const max=Math.max(1,...vals),W=360,H=130,pl=22,pb=18,bw=(W-pl)/vals.length;
-  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;[0,1].forEach(f=>{const y=(H-pb)-(H-pb-12)*f;s+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"></line><text x="${pl-3}" y="${y+3}" text-anchor="end">${Math.round(max*f)}</text>`});
-  vals.forEach((n,i)=>{const bh=(H-pb-12)*n/max,x=pl+i*bw+1;s+=`<rect x="${x}" y="${H-pb-bh}" width="${Math.max(1,bw-2)}" height="${bh}" rx="1" fill="var(--accent)"><title>${labs[i]}: ${n}</title></rect>`;if(i%every===0)s+=`<text x="${x+bw/2}" y="${H-5}" text-anchor="middle">${labs[i]}</text>`});
-  el.innerHTML=s+"</svg>"}
-function hogTracker(){if(!document.getElementById("hogTiles"))return;
-  const n=r=>+r.count||1,el=$("hogTiles");
-  if(!hogs.length){el.innerHTML='<div class="empty" style="grid-column:1/-1">No hogs logged yet. They\'re being logged from the trail cam photos and will show up here after the next refresh.</div>';["hogHour","hogWeek"].forEach(i=>$(i).innerHTML="");$("hogRows").innerHTML="";$("hogSum").textContent="";}
-  else{
-  const latest=hogs.concat(all).reduce((a,r)=>r._d>a?r._d:a,new Date(0)),D=864e5;
-  const cams=new Map();hogs.forEach(r=>{const c=cams.get(r.camera)||[];c.push(r);cams.set(r.camera,c)});
-  const tiles=[...cams.entries()].map(([cam,rs])=>{const nights=new Set(rs.filter(r=>latest-r._d<14*D).map(r=>{const d=new Date(r._d-12*36e5);return d.toDateString()})).size;
-    const last=rs.reduce((a,r)=>r._d>a?r._d:a,new Date(0)),tot=rs.reduce((a,r)=>a+n(r),0),big=Math.max(...rs.map(n)),hr=count(rs,r=>r._d.getHours())[0];
-    const day=rs.filter(r=>{const h=r._d.getHours();return h>=6&&h<18}).length;
-    return{cam,rs,nights,last,tot,big,hr:hr?hr[0]:null,day:Math.round(day/rs.length*100)}}).sort((a,b)=>b.nights-a.nights||b.last-a.last);
-  el.innerHTML=tiles.map((t,i)=>`<div class="tile${i===0&&t.nights?" top":""}"><div class="eyebrow">${i===0&&t.nights?"Best hog stand now":"Camera"}</div><h3>${esc(t.cam)}</h3>
-    <div><span class="big">${t.nights}</span> <span style="color:var(--muted)">of the last 14 nights</span></div>
-    <div>${t.tot} hogs in ${t.rs.length} groups · biggest ${t.big}</div><div style="color:var(--muted)">Usually ${t.hr!=null?fmtHour(t.hr):"—"} · ${t.day}% in daylight · last ${fmtWhen(t.last)}</div></div>`).join("");
-  const hh=new Array(24).fill(0);hogs.forEach(r=>hh[r._d.getHours()]+=n(r));bars($("hogHour"),hh,hh.map((_,i)=>fmtHour(i)),3);
-  const wk=new Map();hogs.forEach(r=>{const x=new Date(r._d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));wk.set(+x,(wk.get(+x)||0)+n(r))});
-  const ks=[...wk.keys()].sort((a,b)=>a-b),wl=[];for(let t=ks[0];t<=ks[ks.length-1];t+=7*D){const x=new Date(t+12*36e5);x.setHours(0,0,0,0);wl.push(+x)}
-  bars($("hogWeek"),wl.map(k=>wk.get(k)||0),wl.map(k=>new Date(k).toLocaleDateString(undefined,{month:"short",day:"numeric"})),Math.max(1,Math.ceil(wl.length/6)));
-  const tot=hogs.reduce((a,r)=>a+n(r),0);$("hogSum").textContent=`${tot} hogs in ${hogs.length} group${hogs.length===1?"":"s"} since ${hogs.reduce((a,r)=>r._d<a?r._d:a,new Date(8.64e15)).toLocaleDateString(undefined,{month:"short",day:"numeric"})}`;
-  $("hogRows").innerHTML=[...hogs].sort((a,b)=>b._d-a._d).slice(0,40).map(r=>`<tr><td class="num">${fmtWhen(r._d)}</td><td>${esc(r.camera)}</td><td class="num">${n(r)}</td><td>${esc(r.wind)}</td><td class="num">${r.temp??""}</td><td>${esc(r.notes)}</td></tr>`).join("");}
-  $("predNote").textContent=preds.length?`Predators on camera: ${count(preds,r=>r.camera).map(([c,k])=>`${c} ${k}`).join(", ")}. Last: ${fmtWhen(preds.reduce((a,r)=>r._d>a?r._d:a,new Date(0)))}${preds.length?" ("+esc((preds.reduce((a,r)=>r._d>a._d?r:a)).notes||"")+")":""}.`:"";
-}
 function harvestLog(){
   const hs=[...harvests].sort((a,b)=>String(b.date+b.time).localeCompare(String(a.date+a.time)));
   const c=k=>hs.filter(h=>h.kind===k).length;
@@ -597,45 +504,10 @@ function hourChart(rows){
   $("hourNote").textContent=rows.length?`${Math.round(day/rows.length*100)}% of these sightings fall between 6am and 6pm (shaded). Busiest hour: ${fmtHour(peak)}.`:"Sightings by the hour the photo was taken.";
 }
 
-function buckCandidateCards(){
-  const decisions = decisionsForPreview();
-  const pending = candidates.filter(row => inProperty(row) &&
-    !decisions.has(row.id) && row.source !== "carson" && !belowMinimum.has(row.name));
-  const suggested = new Map(count(pending, row => row.name));
-  const confirmed = new Map(count(all.filter(row => row.kind === "Buck"), row => row.name));
-  const properties = $("propertyFilter").value ? [$("propertyFilter").value] : ["camp", "starkville"];
-  const names = [...new Set(properties.flatMap(property => [...buckNamesFor(property)]))]
-    .filter(name => !belowMinimum.has(name))
-    .sort((a,b) => (suggested.get(b) || 0) - (suggested.get(a) || 0) || a.localeCompare(b));
-  $("buckReviewSummary").textContent = `${names.length} profiles · ${pending.length.toLocaleString()} buck encounters awaiting review. Suggested matches may contain repeat visits or multiple bucks.`;
-  const target = $("buckCandidates");
-  target.innerHTML = names.map(name => {
-    const profile = profiles[name] || {};
-    const photo = verifiedCovers[name]?.photo || profile.photo;
-    return `<button class="buck" data-review-name="${esc(name)}">
-      ${photo ? `<img class="pic" src="${esc(photo)}" loading="lazy" alt="">` : ""}
-      <h3>${esc(name)}</h3>
-      <dl class="stats">
-        <dt>Confirmed visits</dt><dd>${confirmed.get(name) || 0}</dd>
-        <dt>Suggested visits</dt><dd>${suggested.get(name) || 0}</dd>
-      </dl>
-    </button>`;
-  }).join("");
-  target.querySelectorAll("[data-review-name]").forEach(button => button.onclick = () => {
-    $("reviewBuck").value = button.dataset.reviewName;
-    $("reviewStatus").value = suggested.get(button.dataset.reviewName) ? "pending" : "all";
-    $("reviewPeriod").value = "";
-    reviewIndex = 0;
-    location.hash = "buckReview";
-    renderReview();
-  });
-}
-
 function bucks(){
   const named=new Map();all.forEach(r=>{if(r.name){(named.get(r.name)||named.set(r.name,[]).get(r.name)).push(r)}});
-  buckCandidateCards();
   const el=$("bucks");
-  if(!named.size){el.innerHTML='<div class="empty">Confirmed buck sightings appear here after review.</div>';return}
+  if(!named.size){el.innerHTML='<div class="empty">Matched bucks appear here.</div>';return}
   const now=Date.now();
   el.innerHTML=[...named.entries()].sort((a,b)=>((profiles[b[0]]||{}).score_high||0)-((profiles[a[0]]||{}).score_high||0)||b[1].length-a[1].length).map(([name,rs])=>{
     const last=rs.reduce((a,r)=>r._d>a?r._d:a,new Date(0));
@@ -646,28 +518,27 @@ function bucks(){
     const prof=profiles[name]||{};
     const bc=bestConditions(rs);
     const bcText=[...bc.list.map(x=>x.f.fmt?x.f.fmt(x.v):x.v),bc.cam].filter(Boolean).join(" · ");
-    const verified=verifiedCovers[name];
-    const best=verified?{photo:verified.photo}:prof.photo?{photo:prof.photo,_d:prof.when?parseWhen(prof.when):last,camera:prof.camera||cam}:(rs.find(r=>r.photo&&/conf high/.test(r.notes||""))||rs.find(r=>r.photo&&/pts/.test(r.notes||""))||rs.find(r=>r.photo));
+    const best=prof.photo?{photo:prof.photo}:null;
     return `<button class="buck${filter===name?" sel":""}" data-name="${esc(name)}">
-      ${best?`<img class="pic" src="${esc(best.photo)}" loading="lazy" alt="${esc(name)}">`:""}
-      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>${esc(name)}</h3>${harvestedNames().has(name)?`<span class="pill gone">harvested ${esc(harvestedNames().get(name))}</span>`:`<span class="pill${recent?" hot":""}">${recent?"seen this week":rs.length+(rs.length===1?" confirmed visit":" confirmed visits")}</span>`}</div>
+      ${best?`<img class="pic audit-cover" src="${esc(best.photo)}" loading="lazy" alt="${esc(name)}">`:""}
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>${esc(name)}</h3>${harvestedNames().has(name)?`<span class="pill gone">harvested ${esc(harvestedNames().get(name))}</span>`:`<span class="pill${recent?" hot":""}">${recent?"seen this week":rs.length+(rs.length===1?" visit":" visits")}</span>`}</div>
       <dl class="stats">
         ${prof.score_high?`<dt>Est. score</dt><dd><b>${esc(prof.score_low)}–${esc(prof.score_high)}″</b>${prof.score_conf?` <span style="color:var(--muted);font-size:12px">(${esc(prof.score_conf)})</span>`:""}</dd>`:""}
-        <dt>Confirmed visits</dt><dd>${rs.length}</dd>
+        <dt>Matched visits</dt><dd>${rs.length}</dd>
         <dt>Last seen</dt><dd>${fmtWhen(last)}</dd>
         <dt>Top camera</dt><dd>${esc(cam)}</dd>
         <dt>Busiest hour</dt><dd>${hrs?fmtHour(hrs[0]):"—"}</dd>
         <dt>Daylight</dt><dd>${Math.round(day/rs.length*100)}%</dd>
       </dl>${bcText?`<div style="background:var(--moss-soft);color:var(--ink);border-radius:6px;padding:6px 8px;font-size:13px"><span class="eyebrow" style="color:var(--moss)">Best odds</span><br>${esc(bcText)}</div>`:""}${prof.description?`<p class="note" style="margin:0;font-size:13px;color:var(--muted)">${esc(prof.description)}${prof.confidence?` · match confidence ${esc(prof.confidence)}`:""}${prof.score_basis?`<br><span style="font-size:12px">Score basis: ${esc(prof.score_basis)}</span>`:""}</p>`:""}</button>`}).join("");
-  el.querySelectorAll(".buck").forEach(b=>b.onclick=()=>{filter=b.dataset.name;sightingPage=0;location.hash="sightings";render()});
+  el.querySelectorAll(".buck").forEach(b=>b.onclick=()=>{$("photoBuck").value=b.dataset.name;$("photoCam").value=$("photoDay").value="";photoPage=0;location.hash="recentPhotos";renderPhotos()});
 }
 
 function render(){
   const names=[...new Set(all.map(r=>r.name).filter(Boolean))].sort();
-  const sel=$("deerFilter");sel.innerHTML='<option value="">All deer</option>'+[["@Buck","All bucks"],["@Doe","Does (group)"],["@Fawn","Fawns (group)"],["@Unnamed","Unidentified bucks"]].map(([v,l])=>`<option value="${v}"${v===filter?" selected":""}>${l}</option>`).join("")+names.map(n=>`<option${n===filter?" selected":""}>${esc(n)}</option>`).join("");
+  const sel=$("deerFilter");sel.innerHTML='<option value="">All deer</option>'+[["@Buck","All bucks"],["@Doe","Does (group)"],["@Unnamed","Unidentified bucks"]].map(([v,l])=>`<option value="${v}"${v===filter?" selected":""}>${l}</option>`).join("")+names.map(n=>`<option${n===filter?" selected":""}>${esc(n)}</option>`).join("");
   
   const rows=view();
-  bucks();hourChart(rows);planner();hitList();rutChart(rows);heatChart(rows);calChart();renderForecast();hogTracker();harvestLog();
+  bucks();hourChart(rows);planner();hitList();rutChart(rows);heatChart(rows);calChart();renderForecast();harvestLog();
   hbars($("camChart"),count(rows,r=>r.camera));
   hbars($("moonChart"),count(rows,r=>moonPhase(r._d),MOONS));
   hbars($("windChart"),count(rows,r=>r.wind,WINDS));
@@ -676,21 +547,14 @@ function render(){
   $("patternDeerFilter").innerHTML = sel.innerHTML;
   $("patternDeerFilter").value = filter;
   renderSightings(rows);
-  const counts = [
-    ["Historical log entries", sourceRows.filter(row => !NONDEER.has(row.kind) && inProperty(row)).length],
-    ["Historical named IDs", new Set(all.filter(row => row.kind === "Buck" && row.name).map(row => row.name)).size],
-    ["Nov 7–18 log entries", sourceRows.filter(row => !NONDEER.has(row.kind) && inProperty(row) && inPeriod(row, "recent")).length]
-  ];
+  const visits=all.filter(r=>r.kind==="Buck");
+  const counts=[["December sightings",all.length],["Named bucks",new Set(visits.filter(r=>r.name).map(r=>r.name)).size],["Buck sightings in shooting light",visits.filter(r=>legal(r._d)).length]];
   $("overviewMetrics").innerHTML = counts.map(([label, value]) =>
     `<div class="metric"><strong>${value.toLocaleString()}</strong><span>${label}</span></div>`
   ).join("");
 }
 let sightingPage = 0;
-function inPeriod(row, period) {
-  const date = row.when.slice(0, 10);
-  if (period === "recent") return date >= "2026-11-07" && date <= "2026-11-18";
-  return period !== "older" || date < "2026-11-07";
-}
+const inPeriod=(row,days)=>!days||all.reduce((a,r)=>r._d>a?r._d:a,new Date(0))-row._d<+days*864e5;
 function renderSightings(rows = view()) {
   const camera = $("sightingCamera").value;
   const period = $("sightingPeriod").value;
@@ -732,10 +596,6 @@ function openBox(src,cap){const d=document.createElement("div");d.className="lig
   const w=document.createElement("div");w.append(im,p);d.append(w);
   const close=()=>{d.remove();removeEventListener("keydown",k)};d.onclick=close;document.body.append(d);
   const k=e=>{if(e.key==="Escape")close()};addEventListener("keydown",k)}
-function alertMsg(id,e){$(id).textContent=e?.code==="not_granted"||e?.code==="forbidden"?"You can view this log but not change it.":"Couldn't save. Try again in a moment."}
-
-function toRow(o){return{camera:String(o.camera||"").trim(),kind:o.kind||"Unknown",name:String(o.name||"").trim(),wind:o.wind||"",temp:o.temp===""||o.temp==null||isNaN(+o.temp)?null:+o.temp,notes:String(o.notes||"").trim(),when:o.when}}
-
 $("deerFilter").onchange = $("patternDeerFilter").onchange = e => { filter=e.target.value; sightingPage=0; render(); };
 $("p_win").innerHTML=WINS.map((w,i)=>`<option value="${i}">${w[0]}</option>`).join("");
 {const h=new Date().getHours();$("p_win").value=h<10?0:h<15?1:2;const t=new Date();$("p_date").value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`}
@@ -743,376 +603,30 @@ try{const s=JSON.parse(localStorage.getItem("plan")||"{}");["p_win","p_wind","p_
 ["p_date","p_win","p_wind","p_temp"].forEach(k=>$(k).addEventListener("input",()=>{try{localStorage.setItem("plan",JSON.stringify({p_win:$("p_win").value,p_wind:$("p_wind").value,p_temp:$("p_temp").value}))}catch{};planner()}));
 
 
-const draftKey = "3k-deer-log:buck-corrections";
-const verifiedCovers = {
-  "Broken G2 Ghost": {
-    "photo": "broken-g2-verified.jpg",
-    "id": "c20261109-bg2",
-    "frame": "SYFW05235"
-  },
-  "Cathedral": {
-    "photo": "cathedral-verified.jpg",
-    "id": "d20261112-065",
-    "frame": "W1038334"
-  },
-  "Ten Spot": {
-    "photo": "ten-spot-verified.jpg",
-    "id": "d20261112-053",
-    "frame": "W1038316"
-  },
-  "Kingpin": {
-    "photo": "kingpin-verified.jpg",
-    "id": "d20261113-104",
-    "frame": "W1027647"
-  }
-};
-let belowMinimum = new Set();
-const propertyOf = camera => String(camera || "").trim().toLowerCase() === "starkville" ? "starkville" : "camp";
-const inProperty = row => !$("propertyFilter").value || propertyOf(row.camera) === $("propertyFilter").value;
-function buckNamesFor(property) {
-  const names = new Set();
-  for (const profile of Object.values(profiles)) {
-    if (profile.camera && propertyOf(profile.camera) === property) names.add(profile.name);
-  }
-  for (const row of candidates) {
-    if (row.name && propertyOf(row.camera) === property && !profiles[row.name]?.camera) names.add(row.name);
-  }
-  return names;
+
+// ---- Photos
+let photoPage=0;
+function renderPhotos(){
+  const b=$("photoBuck").value,c=$("photoCam").value,d=$("photoDay").value,size=24;
+  const rows=photos.filter(p=>(!b||(b==="@none"?!p.names.length:p.names.includes(b)))&&(!c||p.camera===c)&&(!d||p.when.startsWith(d)));
+  photoPage=Math.max(0,Math.min(photoPage,Math.ceil(rows.length/size)-1));const s=photoPage*size,pg=rows.slice(s,s+size);
+  $("photoPos").textContent=rows.length?`${s+1}–${s+pg.length} of ${rows.length} photos`:"No photos in this view.";
+  $("photoPrev").disabled=!photoPage;$("photoNext").disabled=s+size>=rows.length;
+  $("photoGrid").innerHTML=pg.map((p,i)=>`<article class="card audit-photo"><button class="audit-image" type="button" data-i="${s+i}" aria-label="Enlarge"><img src="${esc(p.file)}" alt="Buck at ${esc(p.camera)}" loading="lazy"></button><h3>${esc(p.camera)} · ${fmtWhen(parseWhen(p.when))}</h3><p class="note">${p.names.length?`<strong>${p.names.map(esc).join(", ")}</strong>`:"Unknown buck"}</p></article>`).join("");
+  $("photoGrid").querySelectorAll("[data-i]").forEach(x=>x.onclick=()=>{const p=rows[+x.dataset.i];openBox(p.file,`${p.names.join(", ")||"Unknown buck"} · ${p.camera} · ${fmtWhen(parseWhen(p.when))}`)});
 }
-$("propertyFilter").onchange = () => {
-  filter = "";
-  sightingPage = reviewIndex = 0;
-  $("reviewBuck").value = $("sightingCamera").value = "";
-  applyBuckDecisions();
-};
-let sourceRows = [], published = new Map(), drafts = new Map(), candidates = [];
-let reviewIndex = 0, correctionsAvailable = false;
-const acceptedName = (row, decisions) => decisions.has(row.id)
-  ? decisions.get(row.id)
-  : row.source === "carson" ? row.name : "";
-const decisionsForPreview = () => new Map([...published, ...drafts]);
+["photoBuck","photoCam","photoDay"].forEach(k=>$(k).onchange=()=>{photoPage=0;renderPhotos()});
+$("photoPrev").onclick=()=>{photoPage--;renderPhotos()};$("photoNext").onclick=()=>{photoPage++;renderPhotos()};
 
-function readDecisions(value) {
-  if (!value || Array.isArray(value) || typeof value !== "object" ||
-      Object.values(value).some(name => typeof name !== "string")) {
-    throw new Error("Invalid corrections file");
-  }
-  return new Map(Object.entries(value));
-}
-
-function applyBuckDecisions() {
-  const decisions = decisionsForPreview();
-  all = sourceRows.filter(row => !NONDEER.has(row.kind) && inProperty(row)).map(row =>
-    row.kind === "Buck" ? {...row, name: acceptedName(row, decisions)} : row
-  ).filter(row => row.kind !== "Buck" || !belowMinimum.has(row.name));
-  if (filter && !filter.startsWith("@") && !all.some(row => row.name === filter)) filter = "";
-  render();
-  renderReview();
-}
-
-function renderReview() {
-  const status = $("reviewStatus").value;
-  const buck = $("reviewBuck").value;
-  const decisions = decisionsForPreview();
-  const pending = row => !decisions.has(row.id) && row.source !== "carson";
-  const propertyCandidates = candidates.filter(inProperty);
-  const rows = propertyCandidates.filter(row =>
-    inPeriod(row, $("reviewPeriod").value) &&
-    (!buck || row.name === buck || acceptedName(row, decisions) === buck) &&
-    (status === "all" || (status === "pending" ? pending(row) : !pending(row)))
-  );
-  reviewIndex = Math.max(0, Math.min(reviewIndex, rows.length - 1));
-  $("reviewCount").textContent = `(${propertyCandidates.filter(pending).length} pending)`;
-  $("reviewPosition").textContent = rows.length ? `${reviewIndex + 1} of ${rows.length}` : "";
-  $("reviewPrev").disabled = reviewIndex === 0;
-  $("reviewNext").disabled = reviewIndex + 1 >= rows.length;
-  $("reviewExport").disabled = !correctionsAvailable || !drafts.size;
-  const target = $("reviewSighting");
-  const row = rows[reviewIndex];
-  if (!row) {
-    target.textContent = "No sightings in this view.";
-    return;
-  }
-  const names = [...buckNamesFor(propertyOf(row.camera))].sort();
-  const canConfirm = names.includes(row.name);
-  const current = acceptedName(row, decisions);
-  const evidence = (photo, label) => `<figure>${photo
-    ? `<a href="${esc(photo)}" target="_blank" rel="noopener"><img src="${esc(photo)}" alt="${esc(label)}"></a>`
-    : '<p class="note">No photo in the log. Check the Reveal camera roll using the time and frame notes.</p>'}
-    <figcaption>${esc(label)}</figcaption></figure>`;
-  target.innerHTML = `<h3>${esc(row.camera)} · ${fmtWhen(row._d)}</h3>
-    <p class="note">${row.name ? `Suggested match <strong>${esc(row.name)}</strong>. ` : ""}
-    ${pending(row) ? "Needs review" : `Reviewed as <strong>${esc(current || "Unknown buck")}</strong>`}
-    ${drafts.has(row.id) ? " (browser draft)" : ""}.</p>
-    <p class="note">${esc(row.notes)}</p>
-    <div class="review-photos">${evidence(Object.values(verifiedCovers).find(cover => cover.id === row.id)?.photo || row.photo, "Encounter photo")}<div id="reviewReference"></div></div>
-    <div class="review-controls">
-      <button id="reviewConfirm" type="button" ${!canConfirm || !correctionsAvailable ? "disabled" : ""}>Confirm suggested match</button>
-      <label for="reviewName">Compare with another buck
-        <select id="reviewName"><option value="">Choose a buck</option>${names.map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join("")}</select>
-      </label>
-      <button id="reviewReassign" type="button" disabled>Reassign</button>
-      <button id="reviewUnknown" type="button" ${!correctionsAvailable ? "disabled" : ""}>Mark unknown</button>
-    </div>`;
-  const picker = $("reviewName");
-  function showReference() {
-    const name = picker.value || (canConfirm ? row.name : "");
-    $("reviewReference").innerHTML = name ? evidence(verifiedCovers[name]?.photo || profiles[name]?.photo, `Profile photo for ${name}`) : "";
-    $("reviewReassign").disabled = !picker.value || !correctionsAvailable;
-  }
-  picker.onchange = showReference;
-  showReference();
-  function save(name) {
-    const next = new Map(drafts);
-    if (published.has(row.id) && published.get(row.id) === name) next.delete(row.id);
-    else next.set(row.id, name);
-    try {
-      localStorage.setItem(draftKey, JSON.stringify(Object.fromEntries(next)));
-    } catch {
-      $("reviewMessage").textContent = "Could not save this browser draft.";
-      return;
-    }
-    drafts = next;
-    applyBuckDecisions();
-    $("reviewMessage").textContent = `Saved as ${name || "Unknown buck"} in this browser.`;
-  }
-  $("reviewConfirm").onclick = () => save(row.name);
-  $("reviewReassign").onclick = () => save(picker.value);
-  $("reviewUnknown").onclick = () => save("");
-}
-
-$("reviewStatus").onchange = $("reviewBuck").onchange = $("reviewPeriod").onchange = () => { reviewIndex = 0; renderReview(); };
-$("reviewPrev").onclick = () => { reviewIndex--; renderReview(); };
-$("reviewNext").onclick = () => { reviewIndex++; renderReview(); };
-$("reviewExport").onclick = () => {
-  const json = JSON.stringify(Object.fromEntries([...decisionsForPreview()].sort()), null, 2) + "\n";
-  const url = URL.createObjectURL(new Blob([json], {type:"application/json"}));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "buck-corrections.json";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-};
-
-(async () => {
-  try {
-    const [res, corrections] = await Promise.all([
-      fetch("data.json", {cache:"no-store"}),
-      fetch("buck-corrections.json", {cache:"no-store"}).catch(() => null)
-    ]);
-    if (!res.ok) throw new Error("Could not load sightings");
-    const data = await res.json();
-    try {
-      if (!corrections?.ok) throw new Error("Could not load published corrections");
-      published = readDecisions(await corrections.json());
-      correctionsAvailable = true;
-      drafts = readDecisions(JSON.parse(localStorage.getItem(draftKey) || "{}"));
-      for (const [id, name] of drafts) {
-        if (published.get(id) === name) drafts.delete(id);
-      }
-      localStorage.setItem(draftKey, JSON.stringify(Object.fromEntries(drafts)));
-    } catch {
-      $("reviewMessage").textContent = correctionsAvailable
-        ? "Could not restore this browser's drafts."
-        : "Could not load published corrections. Reload before reviewing sightings.";
-    }
-    sourceRows = data.sightings.map(r => ({...r, _d:parseWhen(r.when)})).filter(r => !isNaN(r._d));
-    hogs = sourceRows.filter(r => r.kind === "Hog");
-    preds = sourceRows.filter(r => r.kind === "Predator");
-    harvests = data.harvests || [];
-    profiles = Object.fromEntries(data.bucks.filter(v => v?.name).map(v => [v.name, v]));
-    belowMinimum = new Set(data.bucks.filter(profile =>
-      profile?.name && Number.isFinite(profile.score_high) && profile.score_high < 120
-    ).map(profile => profile.name));
-    for (const camera of [...new Set(sourceRows.map(row => row.camera).filter(Boolean))].sort()) {
-      $("sightingCamera").add(new Option(camera, camera));
-    }
-    candidates = sourceRows.filter(r => r.kind === "Buck" && r.id)
-      .sort((a,b) => Number(Boolean(b.photo)) - Number(Boolean(a.photo)) || b._d - a._d);
-    for (const name of [...new Set([...Object.keys(profiles), ...candidates.map(row => row.name).filter(Boolean)])].sort()) {
-      $("reviewBuck").add(new Option(name, name));
-    }
-    $("gen").textContent = "Sighting log updated " + new Date(data.generated).toLocaleString(undefined,
-      {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
-    applyBuckDecisions();
-    loadForecast();
-  } catch (e) {
-    console.error(e);
-    const message = $("loadMsg");
-    if (message) message.textContent = "Couldn't load the data file.";
-  }
-})();
-</script>
-
-<script>
-(() => {
-  let audit = null;
-  let auditPage = 0;
-  let focusedEncounter = null;
-  let renderVersion = 0;
-  const pageSize = 24;
-  const displayName = name => audit?.profile_names?.[name] || name;
-  const packages = new Map();
-  const interested = buck => buck.size_class === "developed";
-  const assigned = buck => Boolean(buck.identity) && interested(buck);
-  const propertyMatches = row => !$("propertyFilter").value ||
-    row.property.toLowerCase() === $("propertyFilter").value;
-
-  async function readPackage(path) {
-    if (!packages.has(path)) {
-      packages.set(path, fetch(path + "?v=" + encodeURIComponent(audit.version))
-        .then(response => {
-          if (!response.ok) throw new Error("Photo previews could not be loaded.");
-          return response.json();
-        }).catch(error => {
-          packages.delete(path);
-          throw error;
-        }));
-    }
-    return packages.get(path);
-  }
-
-  function photoRows() {
-    if (!audit) return [];
-    const mode = $("auditMode").value;
-    const name = $("auditName").value;
-    const date = $("auditDate").value;
-    return audit.frames.filter(row => propertyMatches(row) &&
-      (!focusedEncounter || focusedEncounter.has(row.archive_path)) &&
-      (!date || row.when.startsWith(date)) &&
-      (!name || row.bucks.some(buck => buck.identity === name)) &&
-      (mode === "all" || (mode === "assigned" ? row.bucks.some(assigned) :
-        row.bucks.some(interested))));
-  }
-
-  function renderProfiles() {
-    const rows = audit.profiles.filter(propertyMatches).sort((a,b) => (b.last_seen || "").localeCompare(a.last_seen || ""));
-    $("recentBuckRoster").innerHTML = rows.map(profile =>
-      `<button class="buck" data-audit-name="${esc(profile.name)}">
-        <img class="pic audit-cover" src="${esc(profile.cover)}" alt="${esc(displayName(profile.name))} rack" loading="lazy">
-        <h3>${esc(displayName(profile.name))}</h3>
-        <p class="note">${esc(profile.camera)} · provisional identity</p>
-        ${profile.possible_aliases?.length ? `<p class="note">May be the same buck as ${profile.possible_aliases.map(name => esc(displayName(name))).join(", ")}.</p>` : ""}
-        <dl class="stats"><dt>Strong photo matches</dt><dd>${profile.strong_frame_count ?? profile.frame_count}</dd>
-        <dt>Probable photo matches</dt><dd>${profile.probable_frame_count || 0}</dd>
-        <dt>Encounter groups</dt><dd>${profile.encounters}</dd></dl>
-      </button>`).join("") || '<p class="note">No reviewed recent profiles for this location.</p>';
-    const encounters = (audit.encounters || []).filter(propertyMatches).slice(0, 30);
-    if ($("auditEncounters")) {
-      $("auditEncounters").innerHTML = encounters.map((row, index) => `<article class="card"><strong>${esc(displayName(row.identity))}</strong><p>${esc(fmtWhen(parseWhen(row.first_seen)))} · ${esc(row.camera)} · ${esc(row.property)}</p><p class="note">${row.strong_frames} strong / ${row.probable_frames} probable photos</p><button type="button" data-encounter-index="${index}" data-encounter-name="${esc(row.identity)}" data-encounter-date="${esc(row.first_seen.slice(0,10))}">View photos</button></article>`).join("");
-      $("auditEncounters").querySelectorAll("[data-encounter-name]").forEach(button => {
-        button.onclick = () => { focusedEncounter = new Set(encounters[Number(button.dataset.encounterIndex)].archive_paths); $("auditName").value = button.dataset.encounterName; $("auditDate").value = ""; $("auditMode").value = "assigned"; auditPage = 0; location.hash = "recentPhotos"; renderPhotos(); };
-      });
-    }
-    const reviewedHere = audit.frames.filter(propertyMatches).length;
-    $("recentBuckNote").textContent = `${reviewedHere.toLocaleString()} wildlife photos reviewed in this location view · ${rows.length} provisional profiles. Strong and probable photo matches are shown separately. Exact scores and older-name aliases remain under review. Encounters use a 30-minute gap at each camera.`;
-    $("recentBuckRoster").querySelectorAll("[data-audit-name]").forEach(button => {
-      button.onclick = () => {
-        focusedEncounter = null;
-        $("auditName").value = button.dataset.auditName;
-        $("auditMode").value = "assigned";
-        $("auditDate").value = "";
-        auditPage = 0;
-        location.hash = "recentPhotos";
-        renderPhotos();
-      };
-    });
-    const selected = $("auditName").value;
-    $("auditName").innerHTML = '<option value="">All identities</option>' +
-      rows.map(profile => `<option value="${esc(profile.name)}">${esc(displayName(profile.name))}</option>`).join("");
-    if (rows.some(profile => profile.name === selected)) $("auditName").value = selected;
-  }
-
-  async function renderPhotos() {
-    if (!audit) return;
-    const version = ++renderVersion;
-    const rows = photoRows().sort((first, second) => second.when.localeCompare(first.when));
-    const pages = Math.ceil(rows.length / pageSize);
-    auditPage = Math.max(0, Math.min(auditPage, pages - 1));
-    const start = auditPage * pageSize;
-    const selected = rows.slice(start, start + pageSize);
-    $("auditPosition").textContent = rows.length ?
-      `${start + 1}–${Math.min(start + pageSize, rows.length)} of ${rows.length} photos` : "No photos in this view.";
-    $("auditPrev").disabled = auditPage === 0;
-    $("auditNext").disabled = auditPage + 1 >= pages;
-    $("auditStatus").textContent = `${(audit.summary.reviewed_count || audit.summary.photo_count).toLocaleString()} of ${audit.summary.archive_photo_count?.toLocaleString() || audit.summary.photo_count.toLocaleString()} archived photos reviewed. This gallery contains ${audit.summary.photo_count.toLocaleString()} wildlife photos across ${audit.summary.dates?.length || 2} dates. Identity and 120-inch qualification can remain unresolved.`;
-    if (audit.summary.archive_missing_dates?.length) $("auditStatus").textContent += " Photos are still missing for " + audit.summary.archive_missing_dates.join(", ") + ".";
-    $("auditGrid").innerHTML = selected.map((row, index) => {
-      const observations = row.bucks.filter($("auditMode").value === "all" ? buck => buck.size_class !== "small" : interested);
-      const label = observations.length ? observations.map(buck =>
-        `<li><strong>${buck.identity && buck.confidence === "probable" ? "Likely " : ""}${esc(buck.identity ? displayName(buck.identity) : "Identity unresolved")}</strong> · ${esc(buck.position || "")}
-          ${buck.candidate ? `<br>Possible ${esc(buck.candidate)}` : ""}
-          <p class="note">${esc(buck.evidence || "")}</p></li>`).join("") :
-        "<li>No clearly visible developed rack in this view.</li>";
-      return `<article class="card audit-photo">
-        <button class="audit-image" data-audit-index="${index}" type="button" aria-label="Enlarge ${esc(row.frame)}">
-          <img data-audit-preview="${index}" alt="${esc(row.camera)} ${esc(row.frame)}" loading="lazy">
-        </button>
-        <h3>${esc(row.camera)} · ${fmtWhen(parseWhen(row.when))}</h3>
-        <p class="note">${esc(row.frame)} · ${esc(row.property)}</p>
-        ${["unusable_image", "partially_corrupted_image", "corrupt", "corrupt image"].includes(row.classification) ? '<p class="note">Source photo is damaged. Identification remains unresolved.</p>' : ""}
-        <ul>${label}</ul>
-      </article>`;
-    }).join("");
-    const paths = [...new Set(selected.map(row => row.package))];
-    const loaded = await Promise.allSettled(paths.map(path => readPackage(path)));
-    if (version !== renderVersion) return;
-    const available = new Map();
-    loaded.forEach((result, index) => {
-      if (result.status === "fulfilled") available.set(paths[index], result.value);
-    });
-    selected.forEach((row, index) => {
-      const images = available.get(row.package);
-      const image = images?.[row.archive_path] ?? images?.[row.frame];
-      const element = $("auditGrid").querySelector(`[data-audit-preview="${index}"]`);
-      if (image) element.src = image;
-      else element.alt = row.classification === "unusable_image" ?
-        "Source JPEG cannot be decoded." : "Photo preview unavailable. Reload to retry.";
-      const button = $("auditGrid").querySelector(`[data-audit-index="${index}"]`);
-      button.disabled = !image;
-      button.onclick = () => openBox(image, row.camera + " · " + row.frame + " · " + row.when);
-    });
-    if (loaded.some(result => result.status === "rejected")) {
-      $("auditStatus").textContent += " Some previews failed to load. Reload to retry.";
-    }
-  }
-
-  async function loadAudit() {
-    try {
-      const response = await fetch("photo-audit.json", {cache: "no-store"});
-      if (!response.ok) throw new Error("Recent photo review could not be loaded.");
-      audit = await response.json();
-      $("photoAuditUpdated").textContent = "Photo audit updated " + audit.summary.reviewed_at;
-      const selectedDate = $("auditDate").value;
-      const dates = audit.summary.dates || [...new Set(audit.frames.map(row => row.when.slice(0, 10)))].sort();
-      $("auditDate").innerHTML = '<option value="">All reviewed dates</option>' + dates.map(date =>
-        `<option value="${esc(date)}">${esc(parseWhen(date + "T12:00").toLocaleDateString(undefined, {month:"long", day:"numeric"}))}</option>`).join("");
-      if (dates.includes(selectedDate)) $("auditDate").value = selectedDate;
-      renderProfiles();
-      if (location.hash === "#recentPhotos") await renderPhotos();
-    } catch (error) {
-      $("recentBuckNote").textContent = error.message;
-      $("auditStatus").textContent = error.message;
-    }
-  }
-
-  $("propertyFilter").addEventListener("change", () => {
-    if (!audit) return;
-    focusedEncounter = null;
-    auditPage = 0;
-    renderProfiles();
-    if (location.hash === "#recentPhotos") renderPhotos();
-  });
-  ["auditMode", "auditName", "auditDate"].forEach(id => {
-    $(id).onchange = () => { focusedEncounter = null; auditPage = 0; renderPhotos(); };
-  });
-  $("auditPrev").onclick = () => { auditPage--; renderPhotos(); };
-  $("auditNext").onclick = () => { auditPage++; renderPhotos(); };
-  addEventListener("hashchange", () => {
-    if (location.hash === "#recentPhotos") renderPhotos();
-  });
-  loadAudit();
-})();
-
+(async()=>{try{
+  const res=await fetch("data.json",{cache:"no-store"});if(!res.ok)throw new Error("Could not load sightings");const data=await res.json();
+  all=data.sightings.filter(r=>!NONDEER.has(r.kind)).map(r=>({...r,_d:parseWhen(r.when)})).filter(r=>!isNaN(r._d));
+  harvests=data.harvests||[];photos=data.photos;offDays=data.off_days||{};profiles=Object.fromEntries(data.bucks.map(b=>[b.name,b]));
+  const cams=[...new Set(all.map(r=>r.camera))].sort();cams.forEach(c=>{$("sightingCamera").add(new Option(c,c));$("photoCam").add(new Option(c,c))});
+  data.bucks.map(b=>b.name).sort().forEach(n=>$("photoBuck").add(new Option(n,n)));
+  [...new Set(photos.map(p=>p.when.slice(0,10)))].forEach(d=>$("photoDay").add(new Option(parseWhen(d+"T12:00").toLocaleDateString(undefined,{month:"long",day:"numeric"}),d)));
+  $("gen").textContent=`Photos through ${fmtWhen(all.reduce((a,r)=>r._d>a?r._d:a,new Date(0)))}`;
+  render();renderPhotos();loadForecast();
+}catch(e){console.error(e);$("gen").textContent="Couldn't load the deer log. Reload to try again."}})();
 </script>
 </body></html>

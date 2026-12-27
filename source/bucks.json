@@ -1,0 +1,587 @@
+[
+ {
+  "name": "Lopside",
+  "look": "Right brow tine is long and straight, the left one is short and forked, with a small sticker point on the left main beam.",
+  "points": "4+ a side",
+  "confidence": "strong",
+  "cover": "covers/lopside.jpg",
+  "visits": [
+   {
+    "camera": "SOR",
+    "when": "Dec 17, 3:06 AM",
+    "file": "photos/099.jpg"
+   },
+   {
+    "camera": "SOR",
+    "when": "Dec 18, 10:55 PM",
+    "file": null
+   },
+   {
+    "camera": "SOR",
+    "when": "Dec 20, 2:08 AM",
+    "file": "photos/063.jpg"
+   },
+   {
+    "camera": "SOR",
+    "when": "Dec 21, 4:49 AM",
+    "file": "photos/053.jpg"
+   }
+  ],
+  "score_low": 115,
+  "score_high": 130,
+  "score_view": "good",
+  "score_parts": {
+   "spread": 17,
+   "beams": 38,
+   "tines": 38,
+   "mass": 29
+  },
+  "score_note": "Measured from a front and a side view; the right beam was counted the same as the left."
+ },
+ {
+  "name": "Bramble",
+  "look": "Tall rack with an extra little point near each beam tip and a thorny cluster around the left brow tine.",
+  "points": "5+ a side",
+  "confidence": "strong",
+  "cover": "covers/bramble.jpg",
+  "visits": [
+   {
+    "camera": "SOR",
+    "when": "Dec 19, 8:01 PM",
+    "file": null
+   },
+   {
+    "camera": "SOR",
+    "when": "Dec 19, 10:48 PM",
+    "file": "photos/065.jpg"
+   },
+   {
+    "camera": "SOR",
+    "when": "Dec 20, 11:07 PM",
+    "file": null
+   },
+   {
+    "camera": "SOR",
+    "when": "Dec 23, 10:53 PM",
+    "file": "photos/022.jpg"
+   }
+  ],
+  "score_low": 134,
+  "score_high": 149,
+  "score_view": "good",
+  "score_parts": {
+   "spread": 18,
+   "beams": 43,
+   "tines": 49,
+   "mass": 31
+  },
+  "score_note": "Measured from a front and a side view; the right side was counted the same as the left and the small extra stickers were left out."
+ },
+ {
+  "name": "Picket",
+  "look": "Tall, clean, even rack with long straight brow tines that stand up like fence pickets.",
+  "points": "4+ a side",
+  "confidence": "fair",
+  "cover": "covers/picket.jpg",
+  "visits": [
+   {
+    "camera": "SOR",
+    "when": "Dec 21, 10:13 PM",
+    "file": "photos/046.jpg"
+   },
+   {
+    "camera": "SOR",
+    "when": "Dec 22, 5:48 PM",
+    "file": "photos/034.jpg"
+   },
+   {
+    "camera": "SOR",
+    "when": "Dec 24, 12:40 AM",
+    "file": "photos/021.jpg"
+   },
+   {
+    "camera": "SOR",
+    "when": "Dec 24, 1:27 AM",
+    "file": null
+   }
+  ],
+  "score_low": 133,
+  "score_high": 151,
+  "score_view": "good",
+  "score_parts": {
+   "spread": 19,
+   "beams": 37,
+   "tines": 55,
+   "mass": 31
+  },
+  "score_note": "Measured from a front and a side view; one ear is partly hidden in the front view, so the wide spread is the shakiest part."
+ },
+ {
+  "name": "Baldy",
+  "look": "No real brow tines at all, then three long points a side set high on wide beams.",
+  "points": "3+ a side",
+  "confidence": "strong",
+  "cover": "covers/baldy.jpg",
+  "visits": [
+   {
+    "camera": "Grain Bin",
+    "when": "Dec 17, 3:21 AM",
+    "file": "photos/098.jpg"
+   },
+   {
+    "camera": "Grain Bin",
+    "when": "Dec 19, 1:48 AM",
+    "file": "photos/077.jpg"
+   },
+   {
+    "camera": "Grain Bin",
+    "when": "Dec 19, 4:44 AM",
+    "file": "photos/076.jpg"
+   },
+   {
+    "camera": "Grain Bin",
+    "when": "Dec 22, 3:12 AM",
+    "file": "photos/040.jpg"
+   }
+  ],
+  "score_low": 87,
+  "score_high": 102,
+  "score_view": "good",
+  "score_parts": {
+   "spread": 15,
+   "beams": 33,
+   "tines": 18,
+   "mass": 28
+  },
+  "score_note": "Measured from a front and a side view; he gets nothing for brow tines because he has none to speak of."
+ },
+ {
+  "name": "Snake Tongue",
+  "look": "The left beam curls up at the end and splits into a tiny fork, and the right brow tine is much longer than the left.",
+  "points": "4+ a side",
+  "confidence": "strong",
+  "cover": "covers/snake-tongue.jpg",
+  "visits": [
+   {
+    "camera": "SOR",
+    "when": "Dec 17, 1:29 AM",
+    "file": "photos/101.jpg"
+   },
+   {
+    "camera": "SOR",
+    "when": "Dec 22, 2:30 AM",
+    "file": "photos/041.jpg"
+   },
+   {
+    "camera": "SOR",
+    "when": "Dec 23, 3:12 AM",
+    "file": "photos/029.jpg"
+   }
+  ],
+  "score_low": 101,
+  "score_high": 116,
+  "score_view": "good",
+  "score_parts": {
+   "spread": 16,
+   "beams": 33,
+   "tines": 31,
+   "mass": 28
+  },
+  "score_note": "Measured from a front and a side view; the right beam was counted the same as the left."
+ },
+ {
+  "name": "Crab Claw",
+  "look": "Heavy rack with a little claw on the left beam tip and short knobby brow tines, the left one doubled.",
+  "points": "4 a side",
+  "confidence": "strong",
+  "cover": "covers/crab-claw.jpg",
+  "visits": [
+   {
+    "camera": "Coyote",
+    "when": "Dec 19, 7:09 PM",
+    "file": "photos/069.jpg"
+   },
+   {
+    "camera": "SOR",
+    "when": "Dec 20, 6:07 PM",
+    "file": null
+   },
+   {
+    "camera": "SOR",
+    "when": "Dec 21, 5:14 AM",
+    "file": null
+   }
+  ],
+  "score_low": 110,
+  "score_high": 125,
+  "score_view": "good",
+  "score_parts": {
+   "spread": 17,
+   "beams": 39,
+   "tines": 28,
+   "mass": 33
+  },
+  "score_note": "Measured from a front and a side view, with both antlers visible."
+ },
+ {
+  "name": "Gaff",
+  "look": "Small hook on the left beam tip like a gaff, and a long right brow tine that leans in.",
+  "points": "4 a side",
+  "confidence": "strong",
+  "cover": "covers/gaff.jpg",
+  "visits": [
+   {
+    "camera": "Cdub",
+    "when": "Dec 1, 6:25 PM",
+    "file": "photos/154.jpg"
+   },
+   {
+    "camera": "Hog stand",
+    "when": "Dec 3, 3:46 AM",
+    "file": "photos/140.jpg"
+   },
+   {
+    "camera": "Hog stand",
+    "when": "Dec 4, 7:54 PM",
+    "file": null
+   }
+  ],
+  "score_low": 120,
+  "score_high": 135,
+  "score_view": "good",
+  "score_parts": {
+   "spread": 15,
+   "beams": 37,
+   "tines": 43,
+   "mass": 32
+  },
+  "score_note": "Measured from a front and a side view; the right beam was counted the same as the left."
+ },
+ {
+  "name": "Can Opener",
+  "look": "The right main beam has a thick notched lump partway out, like a can opener.",
+  "points": "4+ a side",
+  "confidence": "strong",
+  "cover": "covers/can-opener.jpg",
+  "visits": [
+   {
+    "camera": "SOR",
+    "when": "Dec 22, 3:30 AM",
+    "file": "photos/039.jpg"
+   },
+   {
+    "camera": "SOR",
+    "when": "Dec 24, 2:09 AM",
+    "file": null
+   }
+  ],
+  "score_low": 109,
+  "score_high": 124,
+  "score_view": "good",
+  "score_parts": {
+   "spread": 15,
+   "beams": 37,
+   "tines": 34,
+   "mass": 30
+  },
+  "score_note": "Measured from a front and a side view; the left beam points at the camera, so it was counted the same as the right."
+ },
+ {
+  "name": "Spur",
+  "look": "Big rack with a sharp little spur on the back corner of the right beam and a row of tall points on the left.",
+  "points": "4 to 5 a side",
+  "confidence": "strong",
+  "cover": "covers/spur.jpg",
+  "visits": [
+   {
+    "camera": "Hog stand",
+    "when": "Dec 3, 8:46 PM",
+    "file": null
+   },
+   {
+    "camera": "Hog stand",
+    "when": "Dec 6, 9:04 PM",
+    "file": "photos/121.jpg"
+   }
+  ],
+  "score_low": 116,
+  "score_high": 140,
+  "score_view": "limited",
+  "score_parts": {
+   "spread": 17,
+   "beams": 34,
+   "tines": 44,
+   "mass": 33
+  },
+  "score_note": "The spread comes from a view behind him with no good ruler, and the right beam was counted the same as the left."
+ },
+ {
+  "name": "Shortstop",
+  "look": "Heavy base with tall second tines, but the third tine is just a short stub on both sides.",
+  "points": "4 a side",
+  "confidence": "strong",
+  "cover": "covers/shortstop.jpg",
+  "visits": [
+   {
+    "camera": "SOR",
+    "when": "Dec 16, 5:43 PM",
+    "file": null
+   },
+   {
+    "camera": "SOR",
+    "when": "Dec 17, 7:46 PM",
+    "file": "photos/092.jpg"
+   }
+  ],
+  "score_low": 83,
+  "score_high": 107,
+  "score_view": "limited",
+  "score_parts": {
+   "spread": 14,
+   "beams": 30,
+   "tines": 21,
+   "mass": 30
+  },
+  "score_note": "Heavy night glare and no usable front view, so the spread is assumed and the far side was counted the same as the near side."
+ },
+ {
+  "name": "Droop",
+  "look": "Brow tine is only a tiny nub, and the beam tips sweep down past his nose.",
+  "points": "4 a side",
+  "confidence": "fair",
+  "cover": "covers/droop.jpg",
+  "visits": [
+   {
+    "camera": "Hog stand",
+    "when": "Dec 19, 10:58 PM",
+    "file": "photos/064.jpg"
+   },
+   {
+    "camera": "Hog stand",
+    "when": "Dec 24, 2:57 AM",
+    "file": "photos/019.jpg"
+   }
+  ],
+  "score_low": null,
+  "score_high": null,
+  "score_view": "limited",
+  "score_parts": null,
+  "score_note": "Not scored: his ears and nose are hidden in the photos used, so there is nothing to measure against."
+ },
+ {
+  "name": "Stump",
+  "look": "Big rack with the left second tine snapped off to a stub, and tall points beyond it.",
+  "points": "5+ a side",
+  "confidence": "strong",
+  "cover": "covers/stump.jpg",
+  "visits": [
+   {
+    "camera": "Hog stand",
+    "when": "Dec 2, 4:01 AM",
+    "file": "photos/148.jpg"
+   }
+  ],
+  "score_low": 112,
+  "score_high": 136,
+  "score_view": "limited",
+  "score_parts": {
+   "spread": 16,
+   "beams": 35,
+   "tines": 41,
+   "mass": 32
+  },
+  "score_note": "No straight front view, so the spread is assumed at about 16 inches; the broken tine counts only for its stub."
+ },
+ {
+  "name": "Buzzsaw",
+  "look": "The left second tine has jagged teeth down one edge like a saw blade.",
+  "points": "4+ a side",
+  "confidence": "strong",
+  "cover": "covers/buzzsaw.jpg",
+  "visits": [
+   {
+    "camera": "Hog stand",
+    "when": "Dec 4, 8:05 PM",
+    "file": "photos/161.jpg"
+   }
+  ],
+  "score_low": 127,
+  "score_high": 152,
+  "score_view": "limited",
+  "score_parts": {
+   "spread": 17,
+   "beams": 38,
+   "tines": 51,
+   "mass": 33
+  },
+  "score_note": "Turned partly toward the camera with one ear as the only ruler; the saw teeth were left out and the far brow tine was counted the same as the near one."
+ },
+ {
+  "name": "Scrapper",
+  "look": "Front half of the right antler is broken down to a stub, with fight nicks on his neck and shoulder.",
+  "points": "4 left, 2 to 3 right",
+  "confidence": "strong",
+  "cover": "covers/scrapper.jpg",
+  "visits": [
+   {
+    "camera": "Hog stand",
+    "when": "Dec 24, 11:40 PM",
+    "file": "photos/006.jpg"
+   }
+  ],
+  "score_low": 92,
+  "score_high": 116,
+  "score_view": "limited",
+  "score_parts": {
+   "spread": 16,
+   "beams": 25,
+   "tines": 36,
+   "mass": 27
+  },
+  "score_note": "Scored as he stands, with the right beam broken off; the spread comes from a view behind him with no good ruler."
+ },
+ {
+  "name": "Tent Pole",
+  "look": "Left antler has one tall straight tine like a tent pole and a blunt, broken-looking tip.",
+  "points": "4 right, 3 left",
+  "confidence": "strong",
+  "cover": "covers/tent-pole.jpg",
+  "visits": [
+   {
+    "camera": "Hog stand",
+    "when": "Dec 21, 11:25 PM",
+    "file": "photos/044.jpg"
+   }
+  ],
+  "score_low": 102,
+  "score_high": 126,
+  "score_view": "limited",
+  "score_parts": {
+   "spread": 16,
+   "beams": 33,
+   "tines": 35,
+   "mass": 30
+  },
+  "score_note": "Only one photo shows his rack, so the spread is assumed at about 16 inches; the blunt left beam counts only as far as it goes."
+ },
+ {
+  "name": "Double Tap",
+  "look": "Two pale scars on his right side, one on the shoulder and one on the hip.",
+  "points": "3 to 4 a side",
+  "confidence": "strong",
+  "cover": "covers/double-tap.jpg",
+  "visits": [
+   {
+    "camera": "Coyote",
+    "when": "Dec 2, 2:29 AM",
+    "file": "photos/149.jpg"
+   }
+  ],
+  "score_low": 81,
+  "score_high": 105,
+  "score_view": "limited",
+  "score_parts": {
+   "spread": 14,
+   "beams": 31,
+   "tines": 21,
+   "mass": 27
+  },
+  "score_note": "One side view only, so the spread is assumed at about 14 inches and the far brow tine was counted the same as the near one."
+ },
+ {
+  "name": "Half Rack",
+  "look": "Left antler is a clean fork, and the right one is broken off to a stub.",
+  "points": "2+ left, right broken",
+  "confidence": "strong",
+  "cover": "covers/half-rack.jpg",
+  "visits": [
+   {
+    "camera": "Coyote",
+    "when": "Dec 24, 5:28 AM",
+    "file": "photos/162.jpg"
+   }
+  ],
+  "score_low": 45,
+  "score_high": 69,
+  "score_view": "limited",
+  "score_parts": {
+   "spread": 14,
+   "beams": 19,
+   "tines": 6,
+   "mass": 18
+  },
+  "score_note": "Scored as he stands, with the right antler counted only as a stub; the spread is assumed at about 14 inches and an ear may hide a left brow tine."
+ },
+ {
+  "name": "Doorknob",
+  "look": "The right beam ends in a blunt knob instead of a point.",
+  "points": "3 to 4 a side",
+  "confidence": "strong",
+  "cover": "covers/doorknob.jpg",
+  "visits": [
+   {
+    "camera": "SOR",
+    "when": "Dec 18, 9:03 PM",
+    "file": "photos/079.jpg"
+   }
+  ],
+  "score_low": 94,
+  "score_high": 109,
+  "score_view": "good",
+  "score_parts": {
+   "spread": 13,
+   "beams": 37,
+   "tines": 23,
+   "mass": 28
+  },
+  "score_note": "Measured from a front and a side view; the far side was counted the same as the near side."
+ },
+ {
+  "name": "Two Step",
+  "look": "Four points on the right, but the left is missing a tine and ends in a thick blunt tip.",
+  "points": "4 right, 3 left",
+  "confidence": "strong",
+  "cover": "covers/two-step.jpg",
+  "visits": [
+   {
+    "camera": "Grain Bin",
+    "when": "Dec 18, 4:22 AM",
+    "file": "photos/087.jpg"
+   }
+  ],
+  "score_low": 91,
+  "score_high": 115,
+  "score_view": "limited",
+  "score_parts": {
+   "spread": 15,
+   "beams": 38,
+   "tines": 22,
+   "mass": 28
+  },
+  "score_note": "No straight front view, so the spread is a rough read; both beams were measured as they stand, so the broken left side is not filled in."
+ },
+ {
+  "name": "Rake",
+  "look": "The left antler has a tight bunch of points standing up like a garden rake.",
+  "points": "5+ left",
+  "confidence": "strong",
+  "cover": "covers/rake.jpg",
+  "visits": [
+   {
+    "camera": "Grain Bin",
+    "when": "Dec 4, 8:24 PM",
+    "file": "photos/126.jpg"
+   }
+  ],
+  "score_low": 95,
+  "score_high": 120,
+  "score_view": "limited",
+  "score_parts": {
+   "spread": 15,
+   "beams": 34,
+   "tines": 30,
+   "mass": 28
+  },
+  "score_note": "Only front views, so the beams point at the camera and their length is assumed at about 17 inches a side."
+ }
+]
