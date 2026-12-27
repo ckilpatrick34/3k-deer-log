@@ -165,7 +165,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <div class="metrics" id="overviewMetrics"></div>
     <section class="card"><h2>Buck profiles</h2>
       <p class="note" id="buckNote"></p>
-      <div class="controls"><label for="eraPick">Season</label><select id="eraPick"><option value="dec">December</option><option value="fall">October and November</option><option value="">All</option></select></div>
+      <div class="controls"><label for="eraPick">Season</label><select id="eraPick"><option value="">All bucks</option><option value="dec">December</option><option value="fall">October and November</option></select></div>
       <div class="bucks" id="bucks"></div></section>
   </section>
   <section data-page="buck" hidden><div class="pagehead"><h2 id="bpName"></h2><a href="#overview">All bucks</a></div><div id="bpBody" style="display:grid;gap:18px"></div></section>
@@ -512,17 +512,17 @@ function hourChart(rows){
 function whereLine(rs){const c=count(rs,r=>r.camera)[0],l=rs.filter(r=>legal(r._d)).length;return `${c[1]} of ${rs.length} at ${c[0]} · ${l?`${l} in shooting light`:"all in the dark"}`}
 function bucks(){
   const e=$("eraPick").value,el=$("bucks"),now=Date.now(),hv=harvestedNames();
-  $("buckNote").textContent=(e==="fall"?"":"December bucks have scores in gross inches, judged from photos, so a real tape could land outside the range. Rough means part of the number is assumed. ")+(e==="dec"?"":"October and November bucks come from smaller photos and aren't scored. ")+"The two seasons were matched separately, so one deer can have a name in each.";
+  $("buckNote").textContent="Every buck named on this property, one name per deer. Scores are gross inches judged from photos, so a real tape could land outside the range. Rough means part of the number is assumed.";
   const L=Object.values(profiles).filter(b=>inEra(b,e)).map(b=>({b,rs:all.filter(r=>r.name===b.name).sort((x,y)=>y._d-x._d)})).filter(x=>x.rs.length).sort((x,y)=>(y.b.score_high||0)-(x.b.score_high||0)||y.rs.length-x.rs.length);
   el.innerHTML=L.map(({b,rs})=>`<button class="buck" data-name="${esc(b.name)}"><img class="pic audit-cover" src="${esc(b.photo)}" loading="lazy" alt="${esc(b.name)}">
     <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>${esc(b.name)}</h3>${hv.has(b.name)?`<span class="pill gone">harvested ${esc(hv.get(b.name))}</span>`:`<span class="pill${now-rs[0]._d<=7*864e5?" hot":""}">${now-rs[0]._d<=7*864e5?"seen this week":rs.length+(rs.length===1?" visit":" visits")}</span>`}</div>
     <dl class="stats">${b.score_high?`<dt>Est. score</dt><dd><b>${b.score_low}–${b.score_high}″</b>${b.score_conf?` <span style="color:var(--muted);font-size:12px">(${esc(b.score_conf)})</span>`:""}</dd>`:""}<dt>Last seen</dt><dd>${fmtWhen(rs[0]._d)}</dd><dt>Where</dt><dd>${esc(whereLine(rs))}</dd><dt>Match</dt><dd>${b.confidence==="strong"?"Strong":"Fair, check it yourself"}</dd></dl></button>`).join("");
   el.querySelectorAll(".buck").forEach(b=>b.onclick=()=>{location.hash="buck/"+encodeURIComponent(b.dataset.name)});
 }
-function buckPage(name){const b=profiles[name];if(!b){$("bpName").textContent="No buck by that name";$("bpBody").innerHTML="";return}
+function buckPage(name){name=profiles[name]?name:(Object.values(profiles).find(b=>b.aka?.includes(name))||{}).name||name;const b=profiles[name];if(!b){$("bpName").textContent="No buck by that name";$("bpBody").innerHTML="";return}
   const rs=all.filter(r=>r.name===name).sort((x,y)=>y._d-x._d),ph=photos.filter(p=>p.names.includes(name)),hr=new Array(24).fill(0);rs.forEach(r=>hr[r._d.getHours()]++);
   $("bpName").textContent=name;$("bpBody").innerHTML=`<section class="card"><div class="prof"><img src="${esc(b.photo)}" alt="${esc(name)}"><div style="display:grid;gap:12px;align-content:start"><div class="tile"><div class="eyebrow">Estimated score</div><span class="big">${b.score_high?`${b.score_low}–${b.score_high}″`:"Not scored"}</span><span style="color:var(--muted)">${esc(b.score_basis||"His photos are too small to judge inches.")}</span></div>
-    <p style="margin:0">${esc(b.description||"")}</p><p class="note">${b.confidence==="strong"?"Strong match between his photos.":"Fair match. Look through his photos before you count on it."} ${b.era==="fall"?"Seen in October or November and not matched to any December buck.":b.era==="all"?"Matched from fall through December by his rack.":"Seen in December only."}</p></div></div></section>
+    <p style="margin:0">${esc(b.description||"")}</p>${b.aka?.length?`<p style="margin:0"><strong>Old names:</strong> ${esc(b.aka.join(", "))}</p>`:""}<p class="note">${b.confidence==="strong"?"Strong match between his photos.":(all.filter(r=>r.name===name).length>1?"Fair match. Look through his photos before you count on it.":"Only one visit is proven by a clear picture.")} ${b.era==="fall"?"Not matched to any December buck.":b.era==="all"?"Matched from fall through December by his rack.":"Seen in December only."}</p></div></div></section>
   <section class="grid"><div class="card"><h2>Chance at each stand</h2><p class="note">Days he was recognized out of the days that camera worked in his season.</p>${standCells(name).map(c=>`<div class="hbar"><span class="lab">${esc(c.cam)}</span><div class="track"><div class="fill" style="width:${Math.min(100,c.d/c.n*100||0)}%"></div></div><span class="n">${c.n?pc(c.d/c.n):"—"}</span></div>`).join("")}</div>
   <div class="card"><h2>When he shows</h2><p class="note">His visits by hour.</p><div id="bpHours"></div></div></section>
   <section class="card"><h2>Visits</h2><div class="tablewrap"><table><thead><tr><th>When</th><th>Camera</th><th>Light</th><th>Wind</th><th>°F</th><th>Moon</th></tr></thead><tbody>${rs.map(r=>`<tr><td class="num">${fmtWhen(r._d)}</td><td>${esc(r.camera)}</td><td>${legal(r._d)?'<span class="pill hot">shooting light</span>':"dark"}</td><td>${esc(r.wind)}</td><td class="num">${r.temp??""}</td><td>${moonPhase(r._d)}</td></tr>`).join("")}</tbody></table></div></section>
@@ -558,7 +558,7 @@ function render(){
   $("patternDeerFilter").value = filter;
   renderSightings(rows);
   matrix();condChart();
-  const counts=[["Deer sightings since October 1",all.length],["Buck sightings",all.filter(r=>r.kind==="Buck").length],["Photos you can look through",nPhotos]];
+  const counts=[["Deer sightings since October 1",all.filter(r=>r.when>="2026-10-01").length],["Buck sightings",all.filter(r=>r.kind==="Buck"&&r.when>="2026-10-01").length],["Photos you can look through",nPhotos]];
   $("overviewMetrics").innerHTML = counts.map(([label, value]) =>
     `<div class="metric"><strong>${value.toLocaleString()}</strong><span>${label}</span></div>`
   ).join("");
