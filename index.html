@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3K Deer Log</title><meta name="robots" content="noindex,nofollow">
+<title>3K Deer Log</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#155f4e"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -145,23 +145,43 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .audit-image img{display:block;width:100%;height:100%;object-fit:contain}
 .buck .pic.audit-cover{object-fit:contain;background:#17211b}
 @media(max-width:640px){.audit-grid{grid-template-columns:1fr}}
+
+.hero{background:var(--accent);color:#fff;border-radius:12px;padding:20px;display:grid;gap:14px}.hero h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.035em}.hero p{margin:0}.hero .eyebrow{color:#cfe6dd}.hero .big2{display:flex;gap:28px;flex-wrap:wrap}.hero .big2 strong{display:block;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}.hero .big2 span{font-size:13px;color:#dcefe8}.hero a{color:#fff}.hero .small{font-size:13px;color:#dcefe8}
+.rank{display:grid;gap:6px}.rank>div{display:grid;grid-template-columns:92px 1fr 88px;gap:10px;align-items:center;font-size:14px}.rank .track{height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}.rank .fill{height:100%;background:#fff}.rank .no{opacity:.6}
+.mx td,.mx th{text-align:center;padding:5px 6px}.mx td:first-child,.mx th:first-child{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1}.mx td.c{min-width:92px}.mx td.c b{font-variant-numeric:tabular-nums}.mx td.c small{display:block;color:var(--muted);font-size:11px}.mx tr.sum td{background:var(--bg)}.mx button,.link{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;font-weight:600;font-size:13px}
+.cond{display:grid;gap:4px}.cond h3{margin-top:6px}.cond .r{display:grid;grid-template-columns:minmax(118px,1.1fr) 2fr minmax(120px,1fr);gap:10px;align-items:center;font-size:13px}.cond .t{position:relative;height:14px;background:var(--bg);border-radius:3px}.cond .t i{position:absolute;inset:0 auto 0 0;background:var(--moss);border-radius:3px}.cond .t u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}.cond .v{font-variant-numeric:tabular-nums;color:var(--muted)}.cond .v b{color:var(--ink)}
+.windset{display:grid;gap:8px}.windset>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.windset b{width:92px}.windset button{min-width:44px;min-height:36px;padding:4px 8px}.windset button[aria-pressed="true"]{background:var(--danger);border-color:var(--danger);color:#fff}
+.tiny{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.tiny button{padding:0;overflow:hidden;text-align:left;font-size:12px}.tiny img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#161a16}.tiny span{display:block;padding:5px 7px;color:var(--muted)}
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.prof>img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#161a16;border-radius:10px}@media(max-width:760px){.prof{grid-template-columns:minmax(0,1fr)}.cond .r{grid-template-columns:104px 1fr 92px}.rank>div{grid-template-columns:84px 1fr 78px}}
 </style>
 </head><body>
 <div class="wrap">
   <header class="masthead"><div><p class="brand">3K Property</p><h1>Deer Log</h1><p id="gen">Loading…</p></div></header>
-  <nav class="nav" aria-label="Deer Log"><a href="#overview">Overview</a><a href="#recentPhotos">Photos</a><a href="#sightings">Sighting log</a><a href="#patterns">Patterns</a><a href="#planner">Planner</a><a href="#harvest">Harvest</a></nav>
+  <nav class="nav" aria-label="Deer Log"><a href="#overview">Overview</a><a href="#recentPhotos">Photos</a><a href="#sightings">Sighting log</a><a href="#patterns">Patterns</a><a href="#planner">Planner</a><a href="#stands">Stands</a><a href="#harvest">Harvest</a></nav>
   <main>
   <section data-page="overview">
+    <section class="hero" id="hero" aria-live="polite"><h2>Working out the next sit…</h2></section>
     <div class="pagehead"><h2>Buck activity</h2></div>
     <div class="metrics" id="overviewMetrics"></div>
     <section class="card"><h2>Buck profiles</h2>
-      <p class="note">Matched from December photos only, biggest first. Names are new, because these bucks haven't been checked against the older ones. Scores are gross inches judged from photos, so a real tape could land outside the range. Rough means part of the number is assumed.</p>
+      <p class="note" id="buckNote"></p>
+      <div class="controls"><label for="eraPick">Season</label><select id="eraPick"><option value="dec">December</option><option value="fall">October and November</option><option value="">All</option></select></div>
       <div class="bucks" id="bucks"></div></section>
+  </section>
+  <section data-page="buck" hidden><div class="pagehead"><h2 id="bpName"></h2><a href="#overview">All bucks</a></div><div id="bpBody" style="display:grid;gap:18px"></div></section>
+  <section data-page="stands" hidden>
+    <div class="pagehead"><h2>Stands</h2></div>
+    <section class="card"><h2>Every buck at every stand</h2>
+      <div class="sighting-tools"><label>Show<select id="mxMetric"><option value="day">Chance on a given day</option><option value="share">Where he spends his visits</option></select></label><label>Time<select id="mxTime"><option value="">Day and night</option><option value="legal">Shooting light only</option></select></label><label>Season<select id="mxEra"><option value="dec">December bucks</option><option value="fall">October and November bucks</option><option value="">All</option></select></label></div>
+      <p class="note" id="mxNote"></p>
+      <div class="tablewrap"><table class="mx"><thead id="mxHead"></thead><tbody id="mxRows"></tbody></table></div>
+    </section>
+    <section class="card"><h2>Winds to stay away from</h2><p class="note">Tap the wind directions that ruin each stand. The forecast then moves that stand to the bottom on those winds. This is saved on this phone or computer only.</p><div class="windset" id="windSet"></div></section>
   </section>
   <section data-page="recentPhotos" hidden>
     <div class="pagehead"><h2>Photos</h2></div>
-    <p class="note">One picture from most buck visits, newest first. The same buck can show up more than once.</p>
-    <div class="sighting-tools"><label>Buck<select id="photoBuck"><option value="">All bucks</option><option value="@none">Unknown bucks</option></select></label><label>Camera<select id="photoCam"><option value="">All cameras</option></select></label><label>Date<select id="photoDay"><option value="">All dates</option></select></label></div>
+    <p class="note" id="photoNote"></p>
+    <div class="sighting-tools"><label>View<select id="photoView"><option value="">Best buck pictures</option><option value="all">Every photo</option></select></label><label id="kindLab" hidden>Showing<select id="photoKind"><option value="">Everything</option><option value="b">Bucks</option><option value="d">Does</option><option value="u">Unclear deer</option><option value="h">Hogs</option></select></label><label>Buck<select id="photoBuck"><option value="">All bucks</option><option value="@none">Unknown bucks</option></select></label><label>Camera<select id="photoCam"><option value="">All cameras</option></select></label><label>Date<select id="photoDay"><option value="">All dates</option></select></label></div>
     <div class="review-toolbar"><button id="photoPrev" type="button">Previous</button><button id="photoNext" type="button">Next</button><span id="photoPos" role="status"></span></div>
     <div id="photoGrid" class="audit-grid"></div>
   </section>
@@ -178,7 +198,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <section class="card" id="planCard">
     <div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between">
       <h2>Hunt planner</h2>
-      <span class="note" style="color:var(--muted);font-size:13px">Enter the sit you're planning. Stands are ranked by how often any buck showed there in shooting light.</span>
+      <span class="note" style="color:var(--muted);font-size:13px">Pick a day and sit. The weather fills in when there is a forecast, and you can change any of it.</span>
     </div>
     <form class="entry" id="plan" onsubmit="return false">
       <label>Date<input id="p_date" type="date"></label>
@@ -188,15 +208,23 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <label>Wind from
         <select id="p_wind"><option value="">Any</option><option>N</option><option>NE</option><option>E</option><option>SE</option><option>S</option><option>SW</option><option>W</option><option>NW</option></select>
       </label>
+      <label>Wind speed, mph<input id="p_ws" type="number" inputmode="numeric" placeholder="Any"></label>
+      <label>Pressure, inches<input id="p_pr" type="number" step="0.01" inputmode="decimal" placeholder="Any"></label>
+      <label>Pressure is<select id="p_tr"><option value="">Any</option><option value="-0.06">Falling</option><option value="0">Steady</option><option value="0.06">Rising</option></select></label>
       <label>Temp °F<input id="p_temp" type="number" inputmode="numeric" placeholder="Any"></label>
+      <label>Rain<select id="p_rn"><option value="">No</option><option value="1">Yes</option></select></label>
     </form>
     <p class="note" id="planNote"></p>
-    <div id="planStands" class="bucks" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"></div>
+    <h3>Chance of seeing a deer or buck in shooting light</h3>
+    <div class="tablewrap"><table><thead><tr><th>Stand</th><th>Deer</th><th>Buck</th><th>What moves it</th></tr></thead><tbody id="planStands"></tbody></table></div>
+    <h3>What happened in these conditions before</h3>
+    <div class="tablewrap"><table><thead><tr><th>Condition</th><th>Past sits</th><th>Had deer</th><th>Usual</th><th>Had a buck</th><th>Usual</th></tr></thead><tbody id="planCond"></tbody></table></div>
+    <h3>Named bucks</h3>
     <div class="tablewrap"><table>
-      <thead><tr><th>Buck</th><th>Est. score</th><th>Odds he's on camera this sit</th><th>Best stand</th><th>Why</th></tr></thead>
+      <thead><tr><th>Buck</th><th>Est. score</th><th>Days he showed in this sit</th><th>Best stand</th><th>Daylight record</th></tr></thead>
       <tbody id="planRows"></tbody>
     </table></div>
-    <p class="note">Treat these as a lean, not a promise. An evening-only version of this stand ranking was tested on December 17 to 25: its top pick had a buck on 4 of 9 evenings, about the same as picking a camera at random. Named-buck odds are rougher still, because most named bucks have only one to four matched visits. Check the wind at your own stand.</p>
+    <p class="note" id="planTrust"></p>
   </section>
 
   </section>
@@ -211,10 +239,11 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <p class="note" id="hourNote">Sightings by the hour the photo was taken.</p>
       <div id="hourChart"></div>
     </div>
-    <div class="card"><h2>By camera</h2><div id="camChart"></div></div>
-    <div class="card"><h2>Moon phase</h2><p class="note">Worked out from each photo's date.</p><div id="moonChart"></div></div>
-    <div class="card"><h2>Wind direction</h2><p class="note">From the weather saved with each photo.</p><div id="windChart"></div></div>
-    <div class="card"><h2>Temperature</h2><p class="note">From the weather saved with each photo.</p><div id="tempChart"></div></div>
+    <div class="card wide"><h2>By camera</h2><div id="camChart"></div></div>
+    </section>
+  <section class="card"><h2>Deer by conditions</h2>
+    <div class="sighting-tools"><label>Counting<select id="cdWhat"><option value="3">Any deer</option><option value="4">Bucks</option></select></label><label>Stand<select id="cdCam"><option value="">All stands</option></select></label><label>Sit<select id="cdSit"><option value="">All sits</option><option value="0">Morning</option><option value="1">Midday</option><option value="2">Evening</option></select></label></div>
+    <p class="note" id="cdNote"></p><div class="cond" id="cdRows"></div>
   </section>
 
   <section class="grid">
@@ -233,7 +262,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     </div>
     <div class="card wide">
       <h2>Camera by hour</h2>
-      <p class="note">Darker squares mean more sightings at that camera in that hour. Follows the "Showing" filter at the top.</p>
+      <p class="note">Darker squares mean more sightings at that camera in that hour. Follows the "Showing" filter at the top, so it covers the whole season.</p>
       <div class="tablewrap" id="heatChart"></div>
     </div>
     <div class="card wide">
@@ -263,7 +292,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <div class="pagehead"><h2>Sighting log</h2></div><p class="note">Photos at one camera within 30 minutes count as one visit. A visit with two bucks, or a buck and does, gets a row for each. Doe means no antlers showed, so a few could be fawns or bucks that already shed.</p>
     <div class="sighting-tools">
       <label>Deer<select id="deerFilter"><option value="">All deer</option></select></label>
-      <label>Dates<select id="sightingPeriod"><option value="">All December</option><option value="7">Last 7 days</option><option value="3">Last 3 days</option></select></label>
+      <label>Dates<select id="sightingPeriod"><option value="">All season</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="3">Last 3 days</option></select></label>
       <label>Camera<select id="sightingCamera"><option value="">All cameras</option></select></label>
     </div>
     <div class="review-toolbar"><button id="sightingPrev" type="button">Previous</button><button id="sightingNext" type="button">Next</button><span id="sightingPosition" role="status"></span></div>
@@ -299,60 +328,42 @@ const TBANDS=["Under 20°","20s","30s","40s","50s","60° and up"];
 const tband=t=>t==null||t===""||isNaN(+t)?null:+t<20?TBANDS[0]:+t<30?TBANDS[1]:+t<40?TBANDS[2]:+t<50?TBANDS[3]:+t<60?TBANDS[4]:TBANDS[5];
 const MOON4=["New moon","First quarter","Full moon","Last quarter"];
 const moon4=d=>MOON4[Math.round(moonAge(d)/29.530588853*4)%4];
-const FACTORS=[
-  {key:"win",label:"Time",cats:WINS.map(w=>w[0]),get:r=>WINS[winOf(r._d.getHours())][0]},
-  {key:"wind",label:"Wind",cats:WINDS,get:r=>r.wind||null,fmt:v=>v+" wind"},
-  {key:"temp",label:"Temp",cats:TBANDS,get:r=>tband(r.temp)},
-  {key:"moon",label:"Moon",cats:MOON4,get:r=>moon4(r._d)}];
-function dist(rows,f){const m={};let n=0;rows.forEach(r=>{const v=f.get(r);if(v==null)return;m[v]=(m[v]||0)+1;n++});return{m,n}}
-// smoothed share of this deer's sightings in a bin vs. share of all deer sightings in that bin
-// returns 1 (no effect) when there isn't enough data for that bin, and caps the effect at 4x either way
-function lift(bd,ad,v,K){const a=ad.m[v]||0;if(a<8||bd.n<3)return 1;const L=((bd.m[v]||0)+.5)/(bd.n+.5*K)/((a+.5)/(ad.n+.5*K));return Math.min(4,Math.max(.25,L))}
-function bestConditions(rs){
-  const out=[];FACTORS.forEach(f=>{const bd=dist(rs,f),ad=dist(all,f);if(bd.n<2)return;
-    let best=null;f.cats.forEach(v=>{const c=bd.m[v]||0;if(c<2&&!(bd.n<6&&c>=1))return;const L=f.key==="win"?c:lift(bd,ad,v,f.cats.length)*(1+c/1e3);if(!best||L>best.L)best={v,L,c}});
-    if(best)out.push({f,...best})});
-  const cam=count(rs,r=>r.camera)[0];
-  return{list:out,cam:cam?cam[0]:null};
-}
-function oddsFor(date,wi,wind,temp){
-  const days=new Set(all.map(r=>r._d.toDateString())).size||1;
-  const cond={win:WINS[wi][0],wind:wind||null,temp:temp===""||temp==null?null:tband(temp),moon:moon4(date)};
-  const hv=harvestedNames(),named=new Map();all.forEach(r=>{if(r.name&&r.kind==="Buck"&&!hv.has(r.name)){(named.get(r.name)||named.set(r.name,[]).get(r.name)).push(r)}});
-  const res=[];
-  named.forEach((rs,name)=>{
-    const base=rs.length/days;let lam=base;const why=[];
-    FACTORS.forEach(f=>{const v=cond[f.key];if(v==null)return;const bd=dist(rs,f),ad=dist(all,f);if(!bd.n)return;
-      if(f.key==="win"){const p=((bd.m[v]||0)+.5)/(bd.n+.5*f.cats.length);lam*=p;why.push([`${Math.round(p*100)}% of his visits are ${v.split(" ")[0].toLowerCase()}`,p*4])}
-      else{const L=lift(bd,ad,v,f.cats.length);lam*=L;if(Math.abs(L-1)>=.15)why.push([`${L>=1?"likes":"less often in"} ${f.fmt?f.fmt(v):v} (${L.toFixed(1)}×)`,L])}});
-    const inWin=rs.filter(r=>winOf(r._d.getHours())===wi);
-    const stand=(count(inWin.length?inWin:rs,r=>r.camera)[0]||[null])[0];
-    const prob=1-Math.exp(-lam);
-    res.push({name,prof:profiles[name]||{},prob,lam,stand,why:why.sort((a,b)=>Math.abs(Math.log(b[1]))-Math.abs(Math.log(a[1]))).slice(0,2).map(w=>w[0]),n:rs.length,inWin:inWin.length});
-  });
-  res.sort((a,b)=>b.prob-a.prob);
-  const stands=standOdds(wi);
-  return{res,stands,cond,days};
-}
-// Chance of any buck at each camera in this window during shooting light: share of the days that camera worked, newer days counting more
-function standOdds(wi){
-  const latest=all.reduce((a,r)=>r._d>a?r._d:a,new Date(0)),end=new Date(latest);end.setHours(12,0,0,0);
-  const seen=new Set(all.filter(r=>r.kind==="Buck"&&winOf(r._d.getHours())===wi&&legal(r._d)).map(r=>r.camera+dayKey(r._d)));
-  const first=all.reduce((a,r)=>r._d<a?r._d:a,latest),cams=[...new Set(all.map(r=>r.camera))],raw=[];
-  cams.forEach(c=>{let w=0,b=0,n=0,h=0;for(let k=0;;k++){const d=new Date(end);d.setDate(d.getDate()-k);if(dayKey(d)<dayKey(first))break;
-    const key=dayKey(d);if((offDays[c]||[]).includes(key))continue;const g=.5**(k/7),hit=seen.has(c+key);w+=g;n++;if(hit){b+=g;h++}}raw.push({c,w,b,n,h})});
-  const W=raw.reduce((a,x)=>a+x.w,0),base=W?raw.reduce((a,x)=>a+x.b,0)/W:0;
-  return raw.map(x=>[x.c,{prob:(x.b+2*base)/(x.w+2),n:x.n,h:x.h}]).sort((a,b)=>b[1].prob-a[1].prob);
-}
+// ---- Chance model. Recent activity at each camera sets the number; weather may only nudge it (see tools/conditions.py)
+let model=null,eras={};
+const SIT=["Morning","Midday","Evening"],sg=z=>1/(1+Math.exp(-z)),lg=p=>Math.log(p/(1-p));
+const era=n=>(profiles[n]||{}).era||"dec";
+function badWinds(){try{return JSON.parse(localStorage.getItem("badWinds")||"{}")||{}}catch{return{}}}
+function terms(c){const R=Math.PI/180,x=[];
+  if(c.wd!=null)x.push(["wind",[Math.sin(c.wd*R),Math.cos(c.wd*R)],0]);if(c.ws!=null)x.push(["wind speed",[(c.ws-6)/4],2]);if(c.p!=null)x.push(["pressure",[(c.p-30.1)/.15],3]);
+  if(c.dp!=null)x.push(["pressure change",[c.dp/.06],4]);if(c.moon!=null)x.push(["moon",[(c.moon-.5)/.35],5]);if(c.t!=null)x.push(["temperature",[(c.t-model.usual_temp[c.sit])/9],6]);x.push(["rain",[c.rain?1:0],7]);return x}
+function chance(k,cam,c){const f=model.fit[k],p0=model.now[k][cam][c.sit];const parts=terms(c).map(([n,v,o])=>[n,v.reduce((a,z,i)=>a+z*f.w[o+i],0)]);
+  const w=Math.max(-f.cap,Math.min(f.cap,parts.reduce((a,z)=>a+z[1],0)));const base=sg(lg(p0)+f.b);return{p:sg(lg(p0)+f.b+w),base,parts}}
+function rankStands(c){const bad=badWinds(),w=c.wd==null?null:deg2c(c.wd);
+  return model.cams.map(cam=>{const d=chance("deer",cam,c),b=chance("buck",cam,c);return{cam,deer:d.p,buck:b.p,base:d.base,parts:d.parts,no:!!w&&(bad[cam]||[]).includes(w)}}).sort((a,b)=>a.no-b.no||b.deer-a.deer)}
+const binsOf=c=>[c.wd==null?null:Math.floor(((c.wd+22.5)%360)/45),c.ws==null?null:c.ws<5?0:c.ws<=10?1:2,c.p==null?null:c.p<30?0:c.p<=30.2?1:2,c.dp==null?null:c.dp<-.03?0:c.dp<=.03?1:2,c.moon==null?null:c.moon<1/3?0:c.moon<=2/3?1:2,c.t==null?null:(d=>d<-6?0:d<=6?1:2)(c.t-model.usual_temp[c.sit]),c.rain?1:0];
+const past=(f)=>model.sits.filter(f),mean=(a,i)=>a.length?a.reduce((t,r)=>t+r[i],0)/a.length:null;
+// One buck's record in one sit, shooting light only: days he showed out of days in his season
+function oddsFor(wi){const res=[],hv=harvestedNames();
+  Object.values(profiles).filter(b=>b.era==="dec"&&!hv.has(b.name)).forEach(b=>{const rs=all.filter(r=>r.name===b.name),hit=rs.filter(r=>legal(r._d)&&winOf(r._d.getHours())===wi);
+    const n=Math.round((new Date(eras.dec[1]+"T12:00")-new Date(eras.dec[0]+"T12:00"))/864e5)+1;res.push({b,hit:new Set(hit.map(r=>dayKey(r._d))).size,n,rs,stand:(count(hit.length?hit:rs,r=>r.camera)[0]||["—"])[0]})});
+  return res.sort((a,b)=>b.hit-a.hit||b.rs.length-a.rs.length)}
 const pct=p=>p>=.995?"99%+":p<.01?"<1%":Math.round(p*100)+"%";
-function planner(){
-  const dIn=$("p_date").value,date=dIn?new Date(dIn+"T12:00"):new Date();
-  const wi=+$("p_win").value;
-  const {res,stands,cond,days}=oddsFor(date,wi,$("p_wind").value,$("p_temp").value);
-  $("planNote").textContent=`${cond.moon} on ${date.toLocaleDateString(undefined,{month:"short",day:"numeric"})}. Based on ${all.length} sightings over ${days} days.`;
-  $("planRows").innerHTML=res.length?res.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td class="num">${r.prof.score_high?`${esc(r.prof.score_low)}–${esc(r.prof.score_high)}″`:"—"}</td><td class="num"><span class="pill${r.prob>=.25?" hot":""}">${pct(r.prob)}</span></td><td>${esc(r.stand||"—")}${r.inWin?"":` <span style="color:var(--muted)">(never seen this window)</span>`}</td><td style="white-space:normal;min-width:220px">${r.why.map(esc).join("; ")}</td></tr>`).join(""):'<tr><td colspan="5" class="empty">No confirmed buck sightings yet.</td></tr>';
-  $("planStands").innerHTML=stands.slice(0,3).map(([cam,s],i)=>`<div class="buck" style="cursor:default"><div class="eyebrow">${i===0?"Best stand":"Next best"}</div><h3>${esc(cam)}</h3><p class="note" style="margin:0;font-size:13px;color:var(--muted)">About ${pct(s.prob)} chance of a buck on camera in shooting light. A buck showed on ${s.h} of ${s.n} days it worked.</p></div>`).join("");
+function planCond(){const v=id=>$(id).value===""?null:+$(id).value,w=$("p_wind").value,d=$("p_date").value?new Date($("p_date").value+"T12:00"):new Date();
+  return{sit:+$("p_win").value,wd:w?WINDS.indexOf(w)*45:null,ws:v("p_ws"),p:v("p_pr"),dp:v("p_tr"),t:v("p_temp"),rain:$("p_rn").value==="1",moon:moonIll(d)/100,date:d}}
+const pc=p=>Math.round(p*100)+"%";
+const pts=x=>{const n=Math.round(x*100);return n>0?`+${n}`:n<0?`−${-n}`:"0"};
+const trust=()=>{const d=model.test.deer.sits[2],b=model.test.buck.sits[2];return`Tested on ${d.n} evenings since October 25, using only what was known beforehand: the top stand had a deer on ${d.hit} (${pct(d.hit/d.n)}), against ${pct(d.random)} for a stand picked at random. For bucks it was ${b.hit} of ${b.n} (${pct(b.hit/b.n)}) against ${pct(b.random)}, which could be luck.`};
+function planner(){if(!model)return;const c=planCond(),rk=rankStands(c);
+  $("planNote").textContent=`${SIT[c.sit]} sit on ${c.date.toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"})}, ${moonPhase(c.date).toLowerCase()} moon, ${moonIll(c.date)}% lit.`;
+  $("planStands").innerHTML=rk.map((r,i)=>{const mv=r.deer-r.base,top=r.parts.filter(z=>Math.abs(z[1])>.02).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,2).map(z=>`${z[0]} ${z[1]>0?"up":"down"}`);
+    return `<tr><td><b>${esc(r.cam)}</b>${r.no?' <span class="pill gone">wrong wind</span>':i===0?' <span class="pill hot">best</span>':""}</td><td class="num"><b>${pct(r.deer)}</b></td><td class="num">${pct(r.buck)}</td><td style="white-space:normal;min-width:200px">${pct(r.base)} from recent activity, ${Math.round(mv*100)?`${pts(mv)} from weather${top.length?` (${top.join(", ")})`:""}`:"no change from weather"}</td></tr>`}).join("");
+  const B=binsOf(c),names=Object.entries(model.names);
+  $("planCond").innerHTML=names.map(([n,labs],i)=>{if(B[i]==null)return"";const g=past(r=>r[2]===c.sit&&r[5+i]===B[i]);return `<tr><td>${n}: <b>${labs[B[i]]}</b></td><td class="num">${g.length}</td>${g.length<8?'<td colspan="4" style="color:var(--muted)">Too few to judge</td>':`<td class="num"><b>${pct(mean(g,3))}</b></td><td class="num">${pct(mean(g,12))}</td><td class="num"><b>${pct(mean(g,4))}</b></td><td class="num">${pct(mean(g,13))}</td>`}</tr>`}).join("");
+  $("planRows").innerHTML=oddsFor(c.sit).map(r=>`<tr><td><a href="#buck/${encodeURIComponent(r.b.name)}"><b>${esc(r.b.name)}</b></a></td><td class="num">${r.b.score_high?`${r.b.score_low}–${r.b.score_high}″`:"—"}</td><td class="num">${r.hit?`<span class="pill hot">${r.hit} of ${r.n}</span>`:`0 of ${r.n}`}</td><td>${esc(r.stand)}</td><td style="white-space:normal;min-width:200px">${r.rs.filter(x=>legal(x._d)).length} of his ${r.rs.length} matched visits were in shooting light</td></tr>`).join("");
+  $("planTrust").textContent=`${trust()} Wind, pressure, moon and temperature did not make the forecast any better in that test, so they only move a number by a few points. Named bucks only count visits where he could be recognized. Always check that the wind is safe for your stand.`;
 }
+function fillPlan(){if(!fc||!$("p_date").value)return;const c=sitCond($("p_date").value,+$("p_win").value);if(!c)return;
+  $("p_wind").value=c.wd==null?"":deg2c(c.wd);$("p_ws").value=c.ws==null?"":Math.round(c.ws);$("p_pr").value=c.p==null?"":c.p.toFixed(2);$("p_tr").value=c.dp==null?"":c.dp<-.03?"-0.06":c.dp<=.03?"0":"0.06";$("p_temp").value=c.t==null?"":Math.round(c.t);$("p_rn").value=c.rain?"1":""}
 
 // ---- Location, sun times, shooting light ----
 const DEF_LOC={lat:32.855,lon:-90.406,label:"Yazoo City, MS"};
@@ -375,44 +386,37 @@ const dayKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${
 // ---- Forecast: next 3 days, morning and evening sits ----
 let fc=null;
 const deg2c=d=>WINDS[Math.round((((d%360)+360)%360)/45)%8];
-async function loadForecast(){
-  $("fcLoc").textContent=LOC.label;
-  try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${LOC.lat}&longitude=${LOC.lon}&hourly=temperature_2m,wind_direction_10m,wind_speed_10m,precipitation_probability,surface_pressure&daily=sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FChicago&forecast_days=4`;
-    const r=await fetch(u);if(!r.ok)throw 0;fc=await r.json();renderForecast()}
-  catch(e){$("fcNote").textContent="Couldn't load the weather forecast right now. The planner below still works if you type in the wind and temperature."}
-}
-function renderForecast(){
-  if(!fc||!all.length)return;
-  const H=fc.hourly,idx=new Map(H.time.map((t,i)=>[t,i])),now=new Date();
-  let best=null;const days=[];
-  for(let k=0;k<3&&k<fc.daily.time.length;k++){
-    const day=fc.daily.time[k],date=new Date(day+"T12:00");
-    const rise=new Date(fc.daily.sunrise[k]),set=new Date(fc.daily.sunset[k]);
-    const sits=[[0,7,"Morning sit"],[2,16,"Evening sit"]].map(([wi,h,lab])=>{
-      const i=idx.get(`${day}T${String(h).padStart(2,"0")}:00`);if(i==null)return null;
-      const t=Math.round(H.temperature_2m[i]),deg=H.wind_direction_10m[i],wd=deg2c(deg),ws=Math.round(H.wind_speed_10m[i]);
-      const rain=H.precipitation_probability?H.precipitation_probability[i]:null;
-      const p=H.surface_pressure[i],p0=i>=6?H.surface_pressure[i-6]:null;
-      const trend=p0==null?"":p-p0>1?"rising":p-p0<-1?"falling":"steady";
-      const o=oddsFor(date,wi,wd,t);
-      const score=o.stands[0]?o.stands[0][1].prob:0;
-      const past=new Date(`${day}T${String(h+3).padStart(2,"0")}:00`)<now;
-      const sit={k,lab,wi,day,t,deg,wd,ws,rain,inHg:(p*.02953).toFixed(2),trend,o,score,past};
-      if(!past&&(!best||score>best.score))best=sit;return sit}).filter(Boolean);
-    days.push({k,day,date,rise,set,sits});
-  }
-  $("fcNote").textContent=best?`Best sit of the next 3 days: ${best.date?"":""}${new Date(best.day+"T12:00").toLocaleDateString(undefined,{weekday:"long"})} ${best.lab.toLowerCase()}${best.o.stands[0]?` at ${best.o.stands[0][0]}`:""}. The stand comes from how often any buck showed there in shooting light, newer days counting more. Check that the wind is safe for the stand.`:"";
-  $("fcDays").innerHTML=days.map(d=>`<div class="fcday${best&&best.k===d.k?" top":""}">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h3>${d.date.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}</h3>${best&&best.k===d.k?'<span class="pill hot">best day</span>':""}</div>
-    <div class="meta">Shooting light ${fmtT(new Date(d.rise-18e5))} – ${fmtT(new Date(+d.set+18e5))} · ${moonPhase(d.date)} moon, ${moonIll(d.date)}% lit</div>
-    ${d.sits.map(s=>{const top=s.o.res.filter(r=>r.inWin).slice(0,3);const st=s.o.stands[0];return `<div class="sit${s.past?" past":""}">
-      <div class="eyebrow">${s.lab}${best===s?" · best sit":""}${s.past?" · over":""}</div>
-      <div class="wx"><span class="arrow" style="transform:rotate(${s.deg}deg)" aria-hidden="true">↓</span>${s.wd} ${s.ws} mph · ${s.t}°F${s.rain!=null?` · ${s.rain}% rain`:""} · ${s.inHg} in ${s.trend}</div>
-      <div>Best stand: <b>${esc(st?st[0]:"—")}</b>${st?` · ${pct(st[1].prob)} buck`:""}</div>
-      <div style="color:var(--muted)">${top.length?top.map(r=>`${esc(r.name)} ${pct(r.prob)}`).join(" · "):"No named bucks seen in this window yet"}</div>
-      <button type="button" data-plan="${s.day}|${s.wi}|${s.wd}|${s.t}">Open in planner</button></div>`}).join("")}
-  </div>`).join("");
-  $("fcDays").querySelectorAll("button[data-plan]").forEach(b=>b.onclick=()=>{const[d,w,wd,t]=b.dataset.plan.split("|");$("p_date").value=d;$("p_win").value=w;$("p_wind").value=wd;$("p_temp").value=t;planner();$("planCard").scrollIntoView({behavior:"smooth"})});
+async function getForecast(){
+  const key="fc2:"+LOC.lat+","+LOC.lon;try{const c=JSON.parse(localStorage.getItem(key)||"null");if(c&&Date.now()-c.at<36e5)return c.d}catch{}
+  let d;try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LOC.lat}&longitude=${LOC.lon}&hourly=temperature_2m,wind_direction_10m,wind_speed_10m,precipitation,pressure_msl&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FChicago&past_days=1&forecast_days=7`);if(!r.ok)throw 0;const H=(await r.json()).hourly;
+    d={src:"Open-Meteo",h:Object.fromEntries(H.time.map((t,i)=>[t.slice(0,13),{t:H.temperature_2m[i],wd:H.wind_direction_10m[i],ws:H.wind_speed_10m[i],rn:H.precipitation[i]>.2,p:H.pressure_msl[i]==null?null:H.pressure_msl[i]*.02953}]))}}
+  catch{const a=await fetch(`https://api.weather.gov/points/${LOC.lat},${LOC.lon}`);if(!a.ok)throw 0;const b=await fetch((await a.json()).properties.forecastHourly);if(!b.ok)throw 0;
+    d={src:"the National Weather Service",h:Object.fromEntries((await b.json()).properties.periods.map(x=>[x.startTime.slice(0,13),{t:x.temperature,wd:(i=>i<0?null:i*22.5)(["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"].indexOf(x.windDirection)),ws:parseFloat(x.windSpeed)||0,rn:(x.probabilityOfPrecipitation?.value||0)>=60,p:null}]))}}
+  try{localStorage.setItem(key,JSON.stringify({at:Date.now(),d}))}catch{}return d}
+async function loadForecast(){$("fcLoc").textContent=LOC.label;try{fc=await getForecast()}catch(e){fc=null}
+  if(!fc)$("fcNote").textContent="Couldn't load the weather forecast right now. The planner below still works if you type in the weather.";
+  renderForecast();hero();fillPlan();planner()}
+// Average weather over the hours of one sit, the same hours the record uses
+function sitCond(day,sit){if(!fc)return null;const [a,b]=[[6,10],[10,15],[15,18]][sit],at=h=>{const d=new Date(day+"T00:00");d.setHours(h);return fc.h[`${dayKey(d)}T${String(d.getHours()).padStart(2,"0")}`]},hs=[];for(let h=a;h<b;h++)hs.push(at(h));const g=hs.filter(Boolean);if(!g.length)return null;
+  const av=(l,k)=>{const v=l.filter(x=>x&&x[k]!=null).map(x=>x[k]);return v.length?v.reduce((p,q)=>p+q,0)/v.length:null},bf=[];for(let h=a-6;h<b-6;h++)bf.push(at(h));const p=av(g,"p"),p0=av(bf,"p"),R=Math.PI/180;
+  const w=g.filter(x=>x.wd!=null),wd=w.length?(Math.atan2(w.reduce((t,x)=>t+x.ws*Math.sin(x.wd*R),0),w.reduce((t,x)=>t+x.ws*Math.cos(x.wd*R),0))/R+360)%360:null,date=new Date(day+"T12:00");
+  return{sit,wd,ws:av(g,"ws"),t:av(g,"t"),p,dp:p!=null&&p0!=null?p-p0:null,rain:g.some(x=>x.rn),moon:moonIll(date)/100,date,day}}
+const wxLine=c=>[c.wd==null?"":`${deg2c(c.wd)} wind ${Math.round(c.ws)} mph`,c.t==null?"":`${Math.round(c.t)}°F`,c.p==null?"":`${c.p.toFixed(2)} in ${c.dp==null?"":c.dp<-.03?"falling":c.dp<=.03?"steady":"rising"}`,c.rain?"rain":""].filter(Boolean).join(" · ");
+function upcoming(){const out=[],now=new Date();for(let k=0;k<4;k++){const d=new Date(now);d.setHours(12,0,0,0);d.setDate(d.getDate()+k);const day=dayKey(d),su=sunFor(d);
+  [[0,new Date(day+"T10:00")],[2,new Date(+su.set+18e5)]].forEach(([sit,end])=>out.push({day,date:d,sit,past:now>end,c:sitCond(day,sit)||{sit,wd:null,ws:null,t:null,p:null,dp:null,rain:false,moon:moonIll(d)/100,date:d,day,bare:true}}))}return out}
+function hero(){if(!model)return;const n=upcoming().find(x=>!x.past);if(!n)return;const rk=rankStands(n.c),b=rk[0],su=sunFor(n.date),today=n.day===dayKey(new Date()),when=today?(n.sit===2?"This evening":"This morning"):n.date.toLocaleDateString(undefined,{weekday:"long"})+(n.sit===2?" evening":" morning");
+  const stale=Math.floor((new Date().setHours(12,0,0,0)-new Date(model.through+"T12:00"))/864e5);
+  $("hero").innerHTML=`<div><div class="eyebrow">${when} · hunt here</div><h2>${b.no?"Every stand has the wrong wind":esc(b.cam)}</h2></div>
+  <div class="big2"><div><strong>${pct(b.deer)}</strong><span>chance of a deer</span></div><div><strong>${pct(b.buck)}</strong><span>chance of a buck</span></div><div><strong>${n.sit===2?fmtT(new Date(+su.set+18e5)):fmtT(new Date(su.rise-18e5))}</strong><span>shooting light ${n.sit===2?"ends":"starts"}</span></div></div>
+  <p>${n.c.bare?"The weather forecast isn't loading, so this uses recent activity only.":esc(wxLine(n.c))}</p>
+  <div class="rank">${rk.map(r=>`<div class="${r.no?"no":""}"><span>${esc(r.cam)}</span><span class="track"><span class="fill" style="display:block;width:${Math.round(r.deer*100)}%"></span></span><span>${r.no?"wrong wind":pct(r.deer)+" deer"}</span></div>`).join("")}</div>
+  <p class="small">${trust()}${stale>1?` The newest photos are ${stale} days old, so newer ones will sharpen this.`:""} <a href="#stands">Set your wrong winds</a> · <a href="#planner">See the next 3 days</a></p>`}
+function renderForecast(){if(!model)return;const u=upcoming(),days=[...new Set(u.map(x=>x.day))].slice(0,3);let best=null;const S=u.filter(x=>days.includes(x.day)).map(x=>({...x,rk:rankStands(x.c)}));S.forEach(x=>{if(!x.past&&!x.rk[0].no&&(!best||x.rk[0].deer>best.rk[0].deer))best=x});
+  if(fc)$("fcNote").textContent=best?`Best of the next 3 days: ${best.date.toLocaleDateString(undefined,{weekday:"long"})} ${SIT[best.sit].toLowerCase()} at ${best.rk[0].cam}. Weather from ${fc.src}.`:"";
+  $("fcDays").innerHTML=days.map(d=>{const L=S.filter(x=>x.day===d),dt=L[0].date,su=sunFor(dt);return `<div class="fcday${best&&best.day===d?" top":""}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h3>${dt.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}</h3>${best&&best.day===d?'<span class="pill hot">best day</span>':""}</div>
+    <div class="meta">Shooting light ${fmtT(new Date(su.rise-18e5))} – ${fmtT(new Date(+su.set+18e5))} · ${moonPhase(dt)} moon, ${moonIll(dt)}% lit</div>${L.map(x=>`<div class="sit${x.past?" past":""}"><div class="eyebrow">${SIT[x.sit]} sit${best===x?" · best sit":""}${x.past?" · over":""}</div><div class="wx">${x.c.bare?"No forecast":`${x.c.wd==null?"":`<span class="arrow" style="transform:rotate(${Math.round(x.c.wd)}deg)" aria-hidden="true">↓</span>`}${esc(wxLine(x.c))}`}</div>
+      ${x.rk.slice(0,3).map((r,i)=>`<div>${i?"":"<b>"}${esc(r.cam)}${i?"":"</b>"} · ${r.no?"wrong wind":`${pct(r.deer)} deer, ${pct(r.buck)} buck`}</div>`).join("")}<button type="button" data-plan="${x.day}|${x.sit}">Open in planner</button></div>`).join("")}</div>`}).join("");
+  $("fcDays").querySelectorAll("button[data-plan]").forEach(b=>b.onclick=()=>{const[d,w]=b.dataset.plan.split("|");$("p_date").value=d;$("p_win").value=w;fillPlan();planner();$("planCard").scrollIntoView({behavior:"smooth"})});
 }
 $("fcHere").onclick=()=>{if(!navigator.geolocation){$("fcNote").textContent="This browser can't share its location.";return}
   navigator.geolocation.getCurrentPosition(p=>{LOC={lat:+p.coords.latitude.toFixed(3),lon:+p.coords.longitude.toFixed(3),label:"your location"};try{localStorage.setItem("loc",JSON.stringify(LOC))}catch{};sunCache.clear();loadForecast();render()},()=>{$("fcNote").textContent="Location wasn't shared, so the forecast stays on "+LOC.label+"."})};
@@ -421,7 +425,7 @@ $("fcHere").onclick=()=>{if(!navigator.geolocation){$("fcNote").textContent="Thi
 function namedBucks(){const hv=harvestedNames(),m=new Map();all.forEach(r=>{if(r.name&&r.kind==="Buck"&&!hv.has(r.name)){(m.get(r.name)||m.set(r.name,[]).get(r.name)).push(r)}});return m}
 function hitList(){
   const latest=all.reduce((a,r)=>r._d>a?r._d:a,new Date(0)),D=864e5,now=Date.now();
-  const rows=[...namedBucks().entries()].map(([name,rs])=>{
+  const rows=[...namedBucks().entries()].filter(([,rs])=>rs.some(r=>latest-r._d<30*D)).map(([name,rs])=>{
     const last=rs.reduce((a,r)=>r._d>a?r._d:a,new Date(0));
     const n7=rs.filter(r=>latest-r._d<7*D).length,p7=rs.filter(r=>latest-r._d>=7*D&&latest-r._d<14*D).length;
     const r14=rs.filter(r=>latest-r._d<14*D),lg=r14.filter(r=>legal(r._d));
@@ -460,7 +464,7 @@ function heatChart(rows){
 function calChart(){
   const el=$("calChart"),nb=[...namedBucks().entries()];if(!nb.length){el.innerHTML='<div class="empty">No named bucks yet.</div>';return}
   const latest=all.reduce((a,r)=>r._d>a?r._d:a,new Date(0)),days=[];for(let i=29;i>=0;i--){const d=new Date(latest);d.setHours(12,0,0,0);d.setDate(d.getDate()-i);days.push(d)}
-  const rows=nb.map(([name,rs])=>{const m=new Map();rs.forEach(r=>{const k=dayKey(r._d);const v=m.get(k)||{l:0,n:0,c:new Set()};legal(r._d)?v.l++:v.n++;v.c.add(r.camera);m.set(k,v)});return{name,m,last:rs.reduce((a,r)=>r._d>a?r._d:a,new Date(0))}}).sort((a,b)=>b.last-a.last);
+  const rows=nb.filter(([,rs])=>rs.some(r=>latest-r._d<30*864e5)).map(([name,rs])=>{const m=new Map();rs.forEach(r=>{const k=dayKey(r._d);const v=m.get(k)||{l:0,n:0,c:new Set()};legal(r._d)?v.l++:v.n++;v.c.add(r.camera);m.set(k,v)});return{name,m,last:rs.reduce((a,r)=>r._d>a?r._d:a,new Date(0))}}).sort((a,b)=>b.last-a.last);
   let h=`<div class="heat" style="grid-template-columns:150px repeat(30,minmax(14px,1fr))"><span></span>${days.map((d,i)=>`<span style="text-align:center">${i%5===0||i===29?d.getDate():""}</span>`).join("")}`;
   rows.forEach(r=>{h+=`<span class="lab" title="${esc(r.name)}">${esc(r.name)}</span>`;days.forEach(d=>{const v=r.m.get(dayKey(d));h+=v?`<span class="c" style="background:${v.l?"var(--accent)":"var(--moss)"}" title="${esc(r.name)} ${d.toLocaleDateString(undefined,{month:"short",day:"numeric"})}: ${v.l+v.n} pics${v.l?`, ${v.l} in shooting light`:""} at ${esc([...v.c].join(", "))}"></span>`:`<span class="c" style="opacity:.06"></span>`})});
   el.innerHTML=h+`</div><div style="font-size:12px;color:var(--muted);margin-top:4px">Days ending ${latest.toLocaleDateString(undefined,{month:"short",day:"numeric"})}, the newest photo in the log.</div>`;
@@ -504,34 +508,43 @@ function hourChart(rows){
   $("hourNote").textContent=rows.length?`${Math.round(day/rows.length*100)}% of these sightings fall between 6am and 6pm (shaded). Busiest hour: ${fmtHour(peak)}.`:"Sightings by the hour the photo was taken.";
 }
 
+function whereLine(rs){const c=count(rs,r=>r.camera)[0],l=rs.filter(r=>legal(r._d)).length;return `${c[1]} of ${rs.length} at ${c[0]} · ${l?`${l} in shooting light`:"all in the dark"}`}
 function bucks(){
-  const named=new Map();all.forEach(r=>{if(r.name){(named.get(r.name)||named.set(r.name,[]).get(r.name)).push(r)}});
-  const el=$("bucks");
-  if(!named.size){el.innerHTML='<div class="empty">Matched bucks appear here.</div>';return}
-  const now=Date.now();
-  el.innerHTML=[...named.entries()].sort((a,b)=>((profiles[b[0]]||{}).score_high||0)-((profiles[a[0]]||{}).score_high||0)||b[1].length-a[1].length).map(([name,rs])=>{
-    const last=rs.reduce((a,r)=>r._d>a?r._d:a,new Date(0));
-    const cam=count(rs,r=>r.camera)[0]?.[0]||"—";
-    const day=rs.filter(r=>{const h=r._d.getHours();return h>=6&&h<18}).length;
-    const hrs=count(rs,r=>r._d.getHours())[0];
-    const recent=(now-last)/864e5<=7;
-    const prof=profiles[name]||{};
-    const bc=bestConditions(rs);
-    const bcText=[...bc.list.map(x=>x.f.fmt?x.f.fmt(x.v):x.v),bc.cam].filter(Boolean).join(" · ");
-    const best=prof.photo?{photo:prof.photo}:null;
-    return `<button class="buck${filter===name?" sel":""}" data-name="${esc(name)}">
-      ${best?`<img class="pic audit-cover" src="${esc(best.photo)}" loading="lazy" alt="${esc(name)}">`:""}
-      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>${esc(name)}</h3>${harvestedNames().has(name)?`<span class="pill gone">harvested ${esc(harvestedNames().get(name))}</span>`:`<span class="pill${recent?" hot":""}">${recent?"seen this week":rs.length+(rs.length===1?" visit":" visits")}</span>`}</div>
-      <dl class="stats">
-        ${prof.score_high?`<dt>Est. score</dt><dd><b>${esc(prof.score_low)}–${esc(prof.score_high)}″</b>${prof.score_conf?` <span style="color:var(--muted);font-size:12px">(${esc(prof.score_conf)})</span>`:""}</dd>`:""}
-        <dt>Matched visits</dt><dd>${rs.length}</dd>
-        <dt>Last seen</dt><dd>${fmtWhen(last)}</dd>
-        <dt>Top camera</dt><dd>${esc(cam)}</dd>
-        <dt>Busiest hour</dt><dd>${hrs?fmtHour(hrs[0]):"—"}</dd>
-        <dt>Daylight</dt><dd>${Math.round(day/rs.length*100)}%</dd>
-      </dl>${bcText?`<div style="background:var(--moss-soft);color:var(--ink);border-radius:6px;padding:6px 8px;font-size:13px"><span class="eyebrow" style="color:var(--moss)">Best odds</span><br>${esc(bcText)}</div>`:""}${prof.description?`<p class="note" style="margin:0;font-size:13px;color:var(--muted)">${esc(prof.description)}${prof.confidence?` · match confidence ${esc(prof.confidence)}`:""}${prof.score_basis?`<br><span style="font-size:12px">Score basis: ${esc(prof.score_basis)}</span>`:""}</p>`:""}</button>`}).join("");
-  el.querySelectorAll(".buck").forEach(b=>b.onclick=()=>{$("photoBuck").value=b.dataset.name;$("photoCam").value=$("photoDay").value="";photoPage=0;location.hash="recentPhotos";renderPhotos()});
+  const e=$("eraPick").value,el=$("bucks"),now=Date.now(),hv=harvestedNames();
+  $("buckNote").textContent=(e==="fall"?"":"December bucks have scores in gross inches, judged from photos, so a real tape could land outside the range. Rough means part of the number is assumed. ")+(e==="dec"?"":"October and November bucks come from smaller photos and aren't scored. ")+"The two seasons were matched separately, so one deer can have a name in each.";
+  const L=Object.values(profiles).filter(b=>!e||b.era===e).map(b=>({b,rs:all.filter(r=>r.name===b.name).sort((x,y)=>y._d-x._d)})).filter(x=>x.rs.length).sort((x,y)=>(y.b.score_high||0)-(x.b.score_high||0)||y.rs.length-x.rs.length);
+  el.innerHTML=L.map(({b,rs})=>`<button class="buck" data-name="${esc(b.name)}"><img class="pic audit-cover" src="${esc(b.photo)}" loading="lazy" alt="${esc(b.name)}">
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>${esc(b.name)}</h3>${hv.has(b.name)?`<span class="pill gone">harvested ${esc(hv.get(b.name))}</span>`:`<span class="pill${now-rs[0]._d<=7*864e5?" hot":""}">${now-rs[0]._d<=7*864e5?"seen this week":rs.length+(rs.length===1?" visit":" visits")}</span>`}</div>
+    <dl class="stats">${b.score_high?`<dt>Est. score</dt><dd><b>${b.score_low}–${b.score_high}″</b>${b.score_conf?` <span style="color:var(--muted);font-size:12px">(${esc(b.score_conf)})</span>`:""}</dd>`:""}<dt>Last seen</dt><dd>${fmtWhen(rs[0]._d)}</dd><dt>Where</dt><dd>${esc(whereLine(rs))}</dd><dt>Match</dt><dd>${b.confidence==="strong"?"Strong":"Fair, check it yourself"}</dd></dl></button>`).join("");
+  el.querySelectorAll(".buck").forEach(b=>b.onclick=()=>{location.hash="buck/"+encodeURIComponent(b.dataset.name)});
 }
+function buckPage(name){const b=profiles[name];if(!b){$("bpName").textContent="No buck by that name";$("bpBody").innerHTML="";return}
+  const rs=all.filter(r=>r.name===name).sort((x,y)=>y._d-x._d),ph=photos.filter(p=>p.names.includes(name)),hr=new Array(24).fill(0);rs.forEach(r=>hr[r._d.getHours()]++);
+  $("bpName").textContent=name;$("bpBody").innerHTML=`<section class="card"><div class="prof"><img src="${esc(b.photo)}" alt="${esc(name)}"><div style="display:grid;gap:12px;align-content:start"><div class="tile"><div class="eyebrow">Estimated score</div><span class="big">${b.score_high?`${b.score_low}–${b.score_high}″`:"Not scored"}</span><span style="color:var(--muted)">${esc(b.score_basis||"His photos are too small to judge inches.")}</span></div>
+    <p style="margin:0">${esc(b.description||"")}</p><p class="note">${b.confidence==="strong"?"Strong match between his photos.":"Fair match. Look through his photos before you count on it."} ${b.era==="fall"?"Named from October and November photos. He may also be one of the December bucks under another name.":"Named from December photos."}</p></div></div></section>
+  <section class="grid"><div class="card"><h2>Chance at each stand</h2><p class="note">Days he was recognized out of the days that camera worked in his season.</p>${standCells(name).map(c=>`<div class="hbar"><span class="lab">${esc(c.cam)}</span><div class="track"><div class="fill" style="width:${Math.min(100,c.d/c.n*100||0)}%"></div></div><span class="n">${c.n?pc(c.d/c.n):"—"}</span></div>`).join("")}</div>
+  <div class="card"><h2>When he shows</h2><p class="note">His visits by hour.</p><div id="bpHours"></div></div></section>
+  <section class="card"><h2>Visits</h2><div class="tablewrap"><table><thead><tr><th>When</th><th>Camera</th><th>Light</th><th>Wind</th><th>°F</th><th>Moon</th></tr></thead><tbody>${rs.map(r=>`<tr><td class="num">${fmtWhen(r._d)}</td><td>${esc(r.camera)}</td><td>${legal(r._d)?'<span class="pill hot">shooting light</span>':"dark"}</td><td>${esc(r.wind)}</td><td class="num">${r.temp??""}</td><td>${moonPhase(r._d)}</td></tr>`).join("")}</tbody></table></div></section>
+  <section class="card"><h2>Photos</h2><div class="tiny">${ph.map((p,i)=>`<button type="button" data-i="${i}"><img src="${esc(p.file)}" loading="lazy" alt="${esc(name)} at ${esc(p.camera)}"><span>${esc(p.camera)} · ${fmtWhen(parseWhen(p.when))}</span></button>`).join("")||'<span>Only his cover picture is saved.</span>'}</div></section>`;
+  const mx=Math.max(...hr);$("bpHours").innerHTML=`<svg viewBox="0 0 360 110" width="100%" role="img" aria-label="Visits by hour">${hr.map((n,h)=>`<rect x="${h*15+1}" y="${90-78*n/mx}" width="13" height="${78*n/mx}" rx="2" fill="var(--moss)"><title>${fmtHour(h)}: ${n}</title></rect>${h%4===0?`<text x="${h*15+7}" y="104" text-anchor="middle">${fmtHour(h)}</text>`:""}`).join("")}</svg>`;
+  $("bpBody").querySelectorAll(".tiny button").forEach(x=>x.onclick=()=>{const p=ph[+x.dataset.i];openBox(p.file,`${name} · ${p.camera} · ${fmtWhen(parseWhen(p.when))}`)})}
+// ---- Every buck at every stand
+function workDays(cam,e){const [a,b]=e?eras[e]:[eras.fall[0],eras.dec[1]],off=new Set(offDays[cam]||[]),out=[];for(let d=new Date(a+"T12:00");dayKey(d)<=b;d.setDate(d.getDate()+1))if(!off.has(dayKey(d)))out.push(dayKey(d));return out}
+function standCells(who,lgt){const e=who[0]==="@"?$("mxEra").value:era(who),ok=who==="@deer"?()=>true:who==="@buck"?r=>r.kind==="Buck":r=>r.name===who;
+  const rs=all.filter(r=>ok(r)&&(!lgt||legal(r._d)));return model.cams.map(cam=>{const w=new Set(workDays(cam,e)),m=rs.filter(r=>r.camera===cam&&w.has(dayKey(r._d)));return{cam,d:new Set(m.map(r=>dayKey(r._d))).size,n:w.size,v:m.length}})}
+function matrix(){if(!model)return;const sh=$("mxMetric").value==="share",lgt=$("mxTime").value==="legal",e=$("mxEra").value;
+  $("mxNote").textContent=sh?"Out of all the visits where he was recognized, the share at each stand. Each row adds up to 100%.":"Days he was recognized at that stand, out of the days that camera worked in his season. Many buck visits couldn't be matched to a name, so his true chance is higher than this.";
+  $("mxHead").innerHTML=`<tr><th>Buck</th>${model.cams.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>`;
+  const row=(who,lab,cls)=>{const C=standCells(who,lgt),T=C.reduce((a,c)=>a+c.v,0);return `<tr class="${cls||""}"><td>${lab}</td>${C.map(c=>{const p=sh?(T?c.v/T:0):(c.n?c.d/c.n:0),sub=sh?`${c.v} of ${T}`:`${c.d} of ${c.n} days`;return `<td class="c" style="${p&&!cls?`background:rgba(21,95,78,${(.08+.5*Math.min(1,p/(sh?1:.35))).toFixed(2)})`:""}"><b>${pc(p)}</b><small>${sub}</small></td>`}).join("")}</tr>`};
+  $("mxRows").innerHTML=(sh?"":row("@deer","Any deer","sum")+row("@buck","Any buck","sum"))+Object.values(profiles).filter(b=>!e||b.era===e).map(b=>[b,standCells(b.name,lgt).reduce((a,c)=>a+c.v,0)]).sort((a,b)=>b[1]-a[1]||a[0].name.localeCompare(b[0].name)).map(([b])=>row(b.name,`<a href="#buck/${encodeURIComponent(b.name)}">${esc(b.name)}</a>`)).join("")}
+["mxMetric","mxTime","mxEra"].forEach(k=>$(k).onchange=matrix);$("eraPick").onchange=bucks;
+function windSet(){const bad=badWinds();$("windSet").innerHTML=model.cams.map(c=>`<div><b>${esc(c)}</b>${WINDS.map(w=>`<button type="button" data-c="${esc(c)}" data-w="${w}" aria-pressed="${(bad[c]||[]).includes(w)}">${w}</button>`).join("")}</div>`).join("");
+  $("windSet").querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=badWinds(),l=new Set(x[b.dataset.c]||[]);l.has(b.dataset.w)?l.delete(b.dataset.w):l.add(b.dataset.w);x[b.dataset.c]=[...l];try{localStorage.setItem("badWinds",JSON.stringify(x))}catch{}b.setAttribute("aria-pressed",l.has(b.dataset.w));hero();renderForecast();planner()})}
+// ---- How often deer showed in each kind of weather, against what was normal for those stands and sits
+function condChart(){if(!model)return;const k=+$("cdWhat").value,cam=$("cdCam").value,sit=$("cdSit").value,ok=r=>(!cam||model.cams[r[1]]===cam)&&(sit===""||r[2]===+sit),S=past(ok);
+  $("cdNote").textContent=`${S.length} sits since October 1, shooting light only. The bar is how often ${k===3?"a deer":"a buck"} showed. The black line is what was normal for those same stands and sits. A gap between them matters only when there are plenty of sits. In testing, none of these made the forecast better than recent activity alone.`;
+  $("cdRows").innerHTML=Object.entries(model.names).map(([n,labs],i)=>`<h3>${n}</h3>`+labs.map((l,j)=>{const g=S.filter(r=>r[5+i]===j),o=mean(g,k),u=mean(g,k+9);return `<div class="r"><span>${l}</span><span class="t">${g.length?`<i style="width:${o*100}%"></i><u style="left:${u*100}%"></u>`:""}</span><span class="v">${g.length?`<b>${pct(o)}</b> of ${g.length}${g.length<20?", few":""}`:"none"}</span></div>`}).join("")).join("")}
+["cdWhat","cdCam","cdSit"].forEach(k=>$(k).onchange=condChart);
 
 function render(){
   const names=[...new Set(all.map(r=>r.name).filter(Boolean))].sort();
@@ -540,15 +553,11 @@ function render(){
   const rows=view();
   bucks();hourChart(rows);planner();hitList();rutChart(rows);heatChart(rows);calChart();renderForecast();harvestLog();
   hbars($("camChart"),count(rows,r=>r.camera));
-  hbars($("moonChart"),count(rows,r=>moonPhase(r._d),MOONS));
-  hbars($("windChart"),count(rows,r=>r.wind,WINDS));
-  const tb=t=>t==null||t===""?null:t<20?"Under 20°":t<30?"20s":t<40?"30s":t<50?"40s":t<60?"50s":"60° and up";
-  hbars($("tempChart"),count(rows,r=>tb(r.temp),["Under 20°","20s","30s","40s","50s","60° and up"]));
   $("patternDeerFilter").innerHTML = sel.innerHTML;
   $("patternDeerFilter").value = filter;
   renderSightings(rows);
-  const visits=all.filter(r=>r.kind==="Buck");
-  const counts=[["December sightings",all.length],["Named bucks",new Set(visits.filter(r=>r.name).map(r=>r.name)).size],["Buck sightings in shooting light",visits.filter(r=>legal(r._d)).length]];
+  matrix();condChart();
+  const counts=[["Deer sightings since October 1",all.length],["Buck sightings",all.filter(r=>r.kind==="Buck").length],["Photos you can look through",nPhotos]];
   $("overviewMetrics").innerHTML = counts.map(([label, value]) =>
     `<div class="metric"><strong>${value.toLocaleString()}</strong><span>${label}</span></div>`
   ).join("");
@@ -583,12 +592,12 @@ $("sightingPrev").onclick = () => { sightingPage--; renderSightings(); };
 $("sightingNext").onclick = () => { sightingPage++; renderSightings(); };
 function showPage() {
   const links = [...document.querySelectorAll(".nav a")];
-  const page = links.some(link => link.hash === location.hash) ? location.hash.slice(1) : "overview";
+  const page = location.hash.startsWith("#buck/") ? "buck" : links.some(link => link.hash === location.hash) ? location.hash.slice(1) : "overview";
+  const bk=location.hash.startsWith("#buck/");if(bk){let n="";try{n=decodeURIComponent(location.hash.slice(6))}catch{}if(model)buckPage(n)}
   document.querySelectorAll("[data-page]").forEach(section => { section.hidden = section.dataset.page !== page; });
-  links.forEach(link => link.hash === "#" + page ? link.setAttribute("aria-current", "page") : link.removeAttribute("aria-current"));
+  links.forEach(link => link.hash === "#" + page ? (link.setAttribute("aria-current", "page"), link.parentElement.scrollTo({left: link.offsetLeft - 60})) : link.removeAttribute("aria-current"));
 }
-addEventListener("hashchange", showPage);
-showPage();
+addEventListener("hashchange", ()=>{showPage();scrollTo(0,0);if(location.hash==="#recentPhotos"&&$("photoView").value==="all")renderPhotos()});
 
 function openBox(src,cap){const d=document.createElement("div");d.className="lightbox";d.setAttribute("role","dialog");
   const im=document.createElement("img");const p=document.createElement("p");
@@ -597,16 +606,24 @@ function openBox(src,cap){const d=document.createElement("div");d.className="lig
   const close=()=>{d.remove();removeEventListener("keydown",k)};d.onclick=close;document.body.append(d);
   const k=e=>{if(e.key==="Escape")close()};addEventListener("keydown",k)}
 $("deerFilter").onchange = $("patternDeerFilter").onchange = e => { filter=e.target.value; sightingPage=0; render(); };
-$("p_win").innerHTML=WINS.map((w,i)=>`<option value="${i}">${w[0]}</option>`).join("");
-{const h=new Date().getHours();$("p_win").value=h<10?0:h<15?1:2;const t=new Date();$("p_date").value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`}
-try{const s=JSON.parse(localStorage.getItem("plan")||"{}");["p_win","p_wind","p_temp"].forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}catch{}
-["p_date","p_win","p_wind","p_temp"].forEach(k=>$(k).addEventListener("input",()=>{try{localStorage.setItem("plan",JSON.stringify({p_win:$("p_win").value,p_wind:$("p_wind").value,p_temp:$("p_temp").value}))}catch{};planner()}));
-
-
+$("p_win").innerHTML=SIT.map((w,i)=>`<option value="${i}">${w}</option>`).join("");
+{const h=new Date().getHours();$("p_win").value=h<10?0:2;const t=new Date();$("p_date").value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`}
+["p_date","p_win"].forEach(k=>$(k).addEventListener("input",()=>{fillPlan();planner()}));["p_wind","p_temp","p_ws","p_pr","p_tr","p_rn"].forEach(k=>$(k).addEventListener("input",planner));
+let allFiles=[],allNote="";
 
 // ---- Photos
-let photoPage=0;
+let photoPage=0,nPhotos=0,ALL=null,allWait=null;const packs=new Map();
+const KIND={b:"Buck",d:"Doe",u:"Unclear deer",h:"Hog",o:"No clear animal"};
+async function loadAll(){if(ALL)return ALL;return allWait=allWait||Promise.all(allFiles.map(f=>fetch("all/"+f).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(L=>ALL=L.flatMap(x=>x.rows.map(r=>({pack:x.packs[r[0]],id:r[1],when:r[2],camera:x.cams[r[3]],k:r[4]}))).sort((a,b)=>b.when.localeCompare(a.when))).catch(e=>{allWait=null;throw e})}
+function pack(p){if(!packs.has(p)){if(packs.size>14)packs.delete(packs.keys().next().value);packs.set(p,fetch("all/"+p).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{packs.delete(p);throw e}))}return packs.get(p)}
+let allRun=0;async function renderAll(){const run=++allRun,g=$("photoGrid");g.className="tiny";$("photoPos").textContent="Loading photos…";try{await loadAll()}catch{$("photoPos").textContent="Couldn't load the photos. Try again.";return}if(run!==allRun)return;
+  const c=$("photoCam").value,d=$("photoDay").value,k=$("photoKind").value,size=60,rows=ALL.filter(p=>(!c||p.camera===c)&&(!d||p.when.startsWith(d))&&(!k||p.k===k));photoPage=Math.max(0,Math.min(photoPage,Math.ceil(rows.length/size)-1));const s=photoPage*size,pg=rows.slice(s,s+size);
+  $("photoPos").textContent=rows.length?`${(s+1).toLocaleString()}–${(s+pg.length).toLocaleString()} of ${rows.length.toLocaleString()} photos`:"No photos in this view.";$("photoPrev").disabled=!photoPage;$("photoNext").disabled=s+size>=rows.length;
+  g.innerHTML=pg.map((p,i)=>`<button type="button" data-i="${i}"><img alt="${KIND[p.k]} at ${esc(p.camera)}"><span>${KIND[p.k]} · ${esc(p.camera)}<br>${fmtWhen(parseWhen(p.when))}</span></button>`).join("");
+  [...g.children].forEach(async(b,i)=>{const p=pg[i];try{const src=(await pack(p.pack))[p.id];if(run!==allRun)return;b.firstChild.src=src;b.onclick=()=>openBox(src,`${KIND[p.k]} · ${p.camera} · ${fmtWhen(parseWhen(p.when))}`)}catch{b.firstChild.alt="Photo didn't load"}})}
 function renderPhotos(){
+  const every=$("photoView").value==="all";$("kindLab").hidden=!every;$("photoBuck").parentElement.hidden=every;$("photoNote").textContent=every?`Every saved photo, newest first, in a small size. ${allNote}`:"One picture from most buck visits, newest first. The same buck can show up more than once.";
+  if(every){if(location.hash==="#recentPhotos")renderAll();return}allRun++;$("photoGrid").className="audit-grid";
   const b=$("photoBuck").value,c=$("photoCam").value,d=$("photoDay").value,size=24;
   const rows=photos.filter(p=>(!b||(b==="@none"?!p.names.length:p.names.includes(b)))&&(!c||p.camera===c)&&(!d||p.when.startsWith(d)));
   photoPage=Math.max(0,Math.min(photoPage,Math.ceil(rows.length/size)-1));const s=photoPage*size,pg=rows.slice(s,s+size);
@@ -615,18 +632,18 @@ function renderPhotos(){
   $("photoGrid").innerHTML=pg.map((p,i)=>`<article class="card audit-photo"><button class="audit-image" type="button" data-i="${s+i}" aria-label="Enlarge"><img src="${esc(p.file)}" alt="Buck at ${esc(p.camera)}" loading="lazy"></button><h3>${esc(p.camera)} · ${fmtWhen(parseWhen(p.when))}</h3><p class="note">${p.names.length?`<strong>${p.names.map(esc).join(", ")}</strong>`:"Unknown buck"}</p></article>`).join("");
   $("photoGrid").querySelectorAll("[data-i]").forEach(x=>x.onclick=()=>{const p=rows[+x.dataset.i];openBox(p.file,`${p.names.join(", ")||"Unknown buck"} · ${p.camera} · ${fmtWhen(parseWhen(p.when))}`)});
 }
-["photoBuck","photoCam","photoDay"].forEach(k=>$(k).onchange=()=>{photoPage=0;renderPhotos()});
+["photoBuck","photoCam","photoDay","photoView","photoKind"].forEach(k=>$(k).onchange=()=>{photoPage=0;renderPhotos()});
 $("photoPrev").onclick=()=>{photoPage--;renderPhotos()};$("photoNext").onclick=()=>{photoPage++;renderPhotos()};
 
 (async()=>{try{
   const res=await fetch("data.json",{cache:"no-store"});if(!res.ok)throw new Error("Could not load sightings");const data=await res.json();
   all=data.sightings.filter(r=>!NONDEER.has(r.kind)).map(r=>({...r,_d:parseWhen(r.when)})).filter(r=>!isNaN(r._d));
-  harvests=data.harvests||[];photos=data.photos;offDays=data.off_days||{};profiles=Object.fromEntries(data.bucks.map(b=>[b.name,b]));
+  harvests=data.harvests||[];photos=data.photos;offDays=data.off_days||{};profiles=Object.fromEntries(data.bucks.map(b=>[b.name,b]));model=data.model;eras=data.eras;allFiles=data.all.files;allNote=data.all.note;nPhotos=data.all.count;model.cams.forEach(c=>$("cdCam").add(new Option(c,c)));windSet();
   const cams=[...new Set(all.map(r=>r.camera))].sort();cams.forEach(c=>{$("sightingCamera").add(new Option(c,c));$("photoCam").add(new Option(c,c))});
   data.bucks.map(b=>b.name).sort().forEach(n=>$("photoBuck").add(new Option(n,n)));
-  [...new Set(photos.map(p=>p.when.slice(0,10)))].forEach(d=>$("photoDay").add(new Option(parseWhen(d+"T12:00").toLocaleDateString(undefined,{month:"long",day:"numeric"}),d)));
+  [...new Set(all.map(r=>r.when.slice(0,10)))].sort().reverse().forEach(d=>$("photoDay").add(new Option(parseWhen(d+"T12:00").toLocaleDateString(undefined,{month:"long",day:"numeric"}),d)));
   $("gen").textContent=`Photos through ${fmtWhen(all.reduce((a,r)=>r._d>a?r._d:a,new Date(0)))}`;
-  render();renderPhotos();loadForecast();
+  render();showPage();hero();renderPhotos();loadForecast();
 }catch(e){console.error(e);$("gen").textContent="Couldn't load the deer log. Reload to try again."}})();
 </script>
 </body></html>
