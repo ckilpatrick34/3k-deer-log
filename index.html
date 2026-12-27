@@ -331,6 +331,7 @@ const moon4=d=>MOON4[Math.round(moonAge(d)/29.530588853*4)%4];
 // ---- Chance model. Recent activity at each camera sets the number; weather may only nudge it (see tools/conditions.py)
 let model=null,eras={};
 const SIT=["Morning","Midday","Evening"],sg=z=>1/(1+Math.exp(-z)),lg=p=>Math.log(p/(1-p));
+const inEra=(b,e)=>!e||b.era===e||b.era==="all";
 const era=n=>(profiles[n]||{}).era||"dec";
 function badWinds(){try{return JSON.parse(localStorage.getItem("badWinds")||"{}")||{}}catch{return{}}}
 function terms(c){const R=Math.PI/180,x=[];
@@ -344,7 +345,7 @@ const binsOf=c=>[c.wd==null?null:Math.floor(((c.wd+22.5)%360)/45),c.ws==null?nul
 const past=(f)=>model.sits.filter(f),mean=(a,i)=>a.length?a.reduce((t,r)=>t+r[i],0)/a.length:null;
 // One buck's record in one sit, shooting light only: days he showed out of days in his season
 function oddsFor(wi){const res=[],hv=harvestedNames();
-  Object.values(profiles).filter(b=>b.era==="dec"&&!hv.has(b.name)).forEach(b=>{const rs=all.filter(r=>r.name===b.name),hit=rs.filter(r=>legal(r._d)&&winOf(r._d.getHours())===wi);
+  Object.values(profiles).filter(b=>b.era!=="fall"&&!hv.has(b.name)).forEach(b=>{const rs=all.filter(r=>r.name===b.name),hit=rs.filter(r=>legal(r._d)&&winOf(r._d.getHours())===wi);
     const n=Math.round((new Date(eras.dec[1]+"T12:00")-new Date(eras.dec[0]+"T12:00"))/864e5)+1;res.push({b,hit:new Set(hit.map(r=>dayKey(r._d))).size,n,rs,stand:(count(hit.length?hit:rs,r=>r.camera)[0]||["—"])[0]})});
   return res.sort((a,b)=>b.hit-a.hit||b.rs.length-a.rs.length)}
 const pct=p=>p>=.995?"99%+":p<.01?"<1%":Math.round(p*100)+"%";
@@ -512,7 +513,7 @@ function whereLine(rs){const c=count(rs,r=>r.camera)[0],l=rs.filter(r=>legal(r._
 function bucks(){
   const e=$("eraPick").value,el=$("bucks"),now=Date.now(),hv=harvestedNames();
   $("buckNote").textContent=(e==="fall"?"":"December bucks have scores in gross inches, judged from photos, so a real tape could land outside the range. Rough means part of the number is assumed. ")+(e==="dec"?"":"October and November bucks come from smaller photos and aren't scored. ")+"The two seasons were matched separately, so one deer can have a name in each.";
-  const L=Object.values(profiles).filter(b=>!e||b.era===e).map(b=>({b,rs:all.filter(r=>r.name===b.name).sort((x,y)=>y._d-x._d)})).filter(x=>x.rs.length).sort((x,y)=>(y.b.score_high||0)-(x.b.score_high||0)||y.rs.length-x.rs.length);
+  const L=Object.values(profiles).filter(b=>inEra(b,e)).map(b=>({b,rs:all.filter(r=>r.name===b.name).sort((x,y)=>y._d-x._d)})).filter(x=>x.rs.length).sort((x,y)=>(y.b.score_high||0)-(x.b.score_high||0)||y.rs.length-x.rs.length);
   el.innerHTML=L.map(({b,rs})=>`<button class="buck" data-name="${esc(b.name)}"><img class="pic audit-cover" src="${esc(b.photo)}" loading="lazy" alt="${esc(b.name)}">
     <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>${esc(b.name)}</h3>${hv.has(b.name)?`<span class="pill gone">harvested ${esc(hv.get(b.name))}</span>`:`<span class="pill${now-rs[0]._d<=7*864e5?" hot":""}">${now-rs[0]._d<=7*864e5?"seen this week":rs.length+(rs.length===1?" visit":" visits")}</span>`}</div>
     <dl class="stats">${b.score_high?`<dt>Est. score</dt><dd><b>${b.score_low}–${b.score_high}″</b>${b.score_conf?` <span style="color:var(--muted);font-size:12px">(${esc(b.score_conf)})</span>`:""}</dd>`:""}<dt>Last seen</dt><dd>${fmtWhen(rs[0]._d)}</dd><dt>Where</dt><dd>${esc(whereLine(rs))}</dd><dt>Match</dt><dd>${b.confidence==="strong"?"Strong":"Fair, check it yourself"}</dd></dl></button>`).join("");
@@ -521,7 +522,7 @@ function bucks(){
 function buckPage(name){const b=profiles[name];if(!b){$("bpName").textContent="No buck by that name";$("bpBody").innerHTML="";return}
   const rs=all.filter(r=>r.name===name).sort((x,y)=>y._d-x._d),ph=photos.filter(p=>p.names.includes(name)),hr=new Array(24).fill(0);rs.forEach(r=>hr[r._d.getHours()]++);
   $("bpName").textContent=name;$("bpBody").innerHTML=`<section class="card"><div class="prof"><img src="${esc(b.photo)}" alt="${esc(name)}"><div style="display:grid;gap:12px;align-content:start"><div class="tile"><div class="eyebrow">Estimated score</div><span class="big">${b.score_high?`${b.score_low}–${b.score_high}″`:"Not scored"}</span><span style="color:var(--muted)">${esc(b.score_basis||"His photos are too small to judge inches.")}</span></div>
-    <p style="margin:0">${esc(b.description||"")}</p><p class="note">${b.confidence==="strong"?"Strong match between his photos.":"Fair match. Look through his photos before you count on it."} ${b.era==="fall"?"Named from October and November photos. He may also be one of the December bucks under another name.":"Named from December photos."}</p></div></div></section>
+    <p style="margin:0">${esc(b.description||"")}</p><p class="note">${b.confidence==="strong"?"Strong match between his photos.":"Fair match. Look through his photos before you count on it."} ${b.era==="fall"?"Seen in October or November and not matched to any December buck.":b.era==="all"?"Matched from fall through December by his rack.":"Seen in December only."}</p></div></div></section>
   <section class="grid"><div class="card"><h2>Chance at each stand</h2><p class="note">Days he was recognized out of the days that camera worked in his season.</p>${standCells(name).map(c=>`<div class="hbar"><span class="lab">${esc(c.cam)}</span><div class="track"><div class="fill" style="width:${Math.min(100,c.d/c.n*100||0)}%"></div></div><span class="n">${c.n?pc(c.d/c.n):"—"}</span></div>`).join("")}</div>
   <div class="card"><h2>When he shows</h2><p class="note">His visits by hour.</p><div id="bpHours"></div></div></section>
   <section class="card"><h2>Visits</h2><div class="tablewrap"><table><thead><tr><th>When</th><th>Camera</th><th>Light</th><th>Wind</th><th>°F</th><th>Moon</th></tr></thead><tbody>${rs.map(r=>`<tr><td class="num">${fmtWhen(r._d)}</td><td>${esc(r.camera)}</td><td>${legal(r._d)?'<span class="pill hot">shooting light</span>':"dark"}</td><td>${esc(r.wind)}</td><td class="num">${r.temp??""}</td><td>${moonPhase(r._d)}</td></tr>`).join("")}</tbody></table></div></section>
@@ -529,14 +530,14 @@ function buckPage(name){const b=profiles[name];if(!b){$("bpName").textContent="N
   const mx=Math.max(...hr);$("bpHours").innerHTML=`<svg viewBox="0 0 360 110" width="100%" role="img" aria-label="Visits by hour">${hr.map((n,h)=>`<rect x="${h*15+1}" y="${90-78*n/mx}" width="13" height="${78*n/mx}" rx="2" fill="var(--moss)"><title>${fmtHour(h)}: ${n}</title></rect>${h%4===0?`<text x="${h*15+7}" y="104" text-anchor="middle">${fmtHour(h)}</text>`:""}`).join("")}</svg>`;
   $("bpBody").querySelectorAll(".tiny button").forEach(x=>x.onclick=()=>{const p=ph[+x.dataset.i];openBox(p.file,`${name} · ${p.camera} · ${fmtWhen(parseWhen(p.when))}`)})}
 // ---- Every buck at every stand
-function workDays(cam,e){const [a,b]=e?eras[e]:[eras.fall[0],eras.dec[1]],off=new Set(offDays[cam]||[]),out=[];for(let d=new Date(a+"T12:00");dayKey(d)<=b;d.setDate(d.getDate()+1))if(!off.has(dayKey(d)))out.push(dayKey(d));return out}
+function workDays(cam,e){const [a,b]=eras[e]?eras[e]:[eras.fall[0],eras.dec[1]],off=new Set(offDays[cam]||[]),out=[];for(let d=new Date(a+"T12:00");dayKey(d)<=b;d.setDate(d.getDate()+1))if(!off.has(dayKey(d)))out.push(dayKey(d));return out}
 function standCells(who,lgt){const e=who[0]==="@"?$("mxEra").value:era(who),ok=who==="@deer"?()=>true:who==="@buck"?r=>r.kind==="Buck":r=>r.name===who;
   const rs=all.filter(r=>ok(r)&&(!lgt||legal(r._d)));return model.cams.map(cam=>{const w=new Set(workDays(cam,e)),m=rs.filter(r=>r.camera===cam&&w.has(dayKey(r._d)));return{cam,d:new Set(m.map(r=>dayKey(r._d))).size,n:w.size,v:m.length}})}
 function matrix(){if(!model)return;const sh=$("mxMetric").value==="share",lgt=$("mxTime").value==="legal",e=$("mxEra").value;
   $("mxNote").textContent=sh?"Out of all the visits where he was recognized, the share at each stand. Each row adds up to 100%.":"Days he was recognized at that stand, out of the days that camera worked in his season. Many buck visits couldn't be matched to a name, so his true chance is higher than this.";
   $("mxHead").innerHTML=`<tr><th>Buck</th>${model.cams.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>`;
   const row=(who,lab,cls)=>{const C=standCells(who,lgt),T=C.reduce((a,c)=>a+c.v,0);return `<tr class="${cls||""}"><td>${lab}</td>${C.map(c=>{const p=sh?(T?c.v/T:0):(c.n?c.d/c.n:0),sub=sh?`${c.v} of ${T}`:`${c.d} of ${c.n} days`;return `<td class="c" style="${p&&!cls?`background:rgba(21,95,78,${(.08+.5*Math.min(1,p/(sh?1:.35))).toFixed(2)})`:""}"><b>${pc(p)}</b><small>${sub}</small></td>`}).join("")}</tr>`};
-  $("mxRows").innerHTML=(sh?"":row("@deer","Any deer","sum")+row("@buck","Any buck","sum"))+Object.values(profiles).filter(b=>!e||b.era===e).map(b=>[b,standCells(b.name,lgt).reduce((a,c)=>a+c.v,0)]).sort((a,b)=>b[1]-a[1]||a[0].name.localeCompare(b[0].name)).map(([b])=>row(b.name,`<a href="#buck/${encodeURIComponent(b.name)}">${esc(b.name)}</a>`)).join("")}
+  $("mxRows").innerHTML=(sh?"":row("@deer","Any deer","sum")+row("@buck","Any buck","sum"))+Object.values(profiles).filter(b=>inEra(b,e)).map(b=>[b,standCells(b.name,lgt).reduce((a,c)=>a+c.v,0)]).sort((a,b)=>b[1]-a[1]||a[0].name.localeCompare(b[0].name)).map(([b])=>row(b.name,`<a href="#buck/${encodeURIComponent(b.name)}">${esc(b.name)}</a>`)).join("")}
 ["mxMetric","mxTime","mxEra"].forEach(k=>$(k).onchange=matrix);$("eraPick").onchange=bucks;
 function windSet(){const bad=badWinds();$("windSet").innerHTML=model.cams.map(c=>`<div><b>${esc(c)}</b>${WINDS.map(w=>`<button type="button" data-c="${esc(c)}" data-w="${w}" aria-pressed="${(bad[c]||[]).includes(w)}">${w}</button>`).join("")}</div>`).join("");
   $("windSet").querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=badWinds(),l=new Set(x[b.dataset.c]||[]);l.has(b.dataset.w)?l.delete(b.dataset.w):l.add(b.dataset.w);x[b.dataset.c]=[...l];try{localStorage.setItem("badWinds",JSON.stringify(x))}catch{}b.setAttribute("aria-pressed",l.has(b.dataset.w));hero();renderForecast();planner()})}

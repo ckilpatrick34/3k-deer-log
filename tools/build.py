@@ -39,13 +39,13 @@ for r in fall["sightings"]:
     rows.append({"when": r["when"], "end": r["end"], "camera": r["camera"], "kind": k, "name": r["name"] or "", "wind": w, "temp": t, "notes": f"{n} photo{'s' if n != 1 else ''}", **({"photo": r["photo"]} if r.get("photo") else {})})
     if r.get("photo") and not any(p["file"] == r["photo"] and p["names"].append(r["name"]) is None for p in photos if r["name"]) and r["photo"] not in listed:
         listed.add(r["photo"]); photos.append({"file": r["photo"], "camera": r["camera"], "when": r["photo_when"], "names": [r["name"]] if r["name"] else []})
-names = {b["name"] for b in bucks} | {b["name"] for b in fall["bucks"]}
+FALL = {r["name"] for r in fall["sightings"]}; names = {b["name"] for b in bucks} | {b["name"] for b in fall["bucks"]}
 OFF = {c: sorted({*fall["off_days"].get(c, []), *off.get(c, [])}) for c in {*off, *fall["off_days"]}}
 last = max(r["when"] for r in rows)[:10]
 model = conditions.export([r | {"kind": r["kind"].replace("Deer (unclear)", "Deer unclear")} for r in rows if r["kind"] in ("Buck", "Doe", "Deer (unclear)")], OFF, date(2026, 10, 1), date.fromisoformat(last))
 assert {r["name"] for r in rows} - {""} <= names, "log has a buck that is not in bucks.json"
 out = {"sightings": sorted(rows, key=lambda r: r["when"]), "photos": sorted(photos, key=lambda p: p["when"], reverse=True), "off_days": OFF, "model": model, "eras": {"fall": ["2026-10-01", "2026-11-24"], "dec": [START, last]}, "harvests": load("harvests.json"),
-       "bucks": [{"name": b["name"], "photo": b["cover"], "score_low": b["score_low"], "score_high": b["score_high"], "score_conf": "rough" if b["score_view"] == "limited" else "", "score_basis": b["score_note"], "description": f'{b["look"]} Points: {b["points"]}.', "confidence": b["confidence"], "era": "dec"} for b in bucks] + [{"name": b["name"], "photo": b["cover"], "score_low": None, "score_high": None, "score_conf": "", "score_basis": "", "description": "", "confidence": b["confidence"], "era": "fall"} for b in fall["bucks"]]}
+       "bucks": [{"name": b["name"], "photo": b["cover"], "score_low": b["score_low"], "score_high": b["score_high"], "score_conf": "rough" if b["score_view"] == "limited" else "", "score_basis": b["score_note"], "description": f'{b["look"]} Points: {b["points"]}.', "confidence": b["confidence"], "era": "all" if b["name"] in FALL else "dec"} for b in bucks] + [{"name": b["name"], "photo": b["cover"], "score_low": None, "score_high": None, "score_conf": "", "score_basis": "", "description": "", "confidence": b["confidence"], "era": "fall"} for b in fall["bucks"]]}
 files = [f for f in ("fall-index.json", "dec-index.json") if (R / "all" / f).is_file()]
 sizes = [len(json.loads((R / "all" / f).read_text())["rows"]) for f in files]
 out["all"] = {"files": files, "count": sum(sizes) if len(files) == 2 else sum(sizes) + sum(not p["file"].startswith("photos/fall") for p in photos), "note": "No photos were saved for November 19 to 23 or November 25 to 30." + ("" if len(files) == 2 else " December is still being added here.")}

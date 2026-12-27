@@ -288,11 +288,16 @@
  },
  {
   "name": "Spur",
-  "look": "Big rack with a sharp little spur on the back corner of the right beam and a row of tall points on the left.",
-  "points": "4 to 5 a side",
+  "look": "The second tine on his right side is only a stub. Five points on the left, and the beam tip hooks up.",
+  "points": "5 left, 4 and a stub right",
   "confidence": "strong",
   "cover": "covers/spur.jpg",
   "visits": [
+   {
+    "camera": "Hog stand",
+    "when": "Dec 2, 4:01 AM",
+    "file": "photos/148.jpg"
+   },
    {
     "camera": "Hog stand",
     "when": "Dec 3, 8:46 PM",
@@ -367,30 +372,6 @@
   "score_view": "limited",
   "score_parts": null,
   "score_note": "Not scored: his ears and nose are hidden in the photos used, so there is nothing to measure against."
- },
- {
-  "name": "Stump",
-  "look": "Big rack with the left second tine snapped off to a stub, and tall points beyond it.",
-  "points": "5+ a side",
-  "confidence": "strong",
-  "cover": "covers/stump.jpg",
-  "visits": [
-   {
-    "camera": "Hog stand",
-    "when": "Dec 2, 4:01 AM",
-    "file": "photos/148.jpg"
-   }
-  ],
-  "score_low": 112,
-  "score_high": 136,
-  "score_view": "limited",
-  "score_parts": {
-   "spread": 16,
-   "beams": 35,
-   "tines": 41,
-   "mass": 32
-  },
-  "score_note": "No straight front view, so the spread is assumed at about 16 inches; the broken tine counts only for its stub."
  },
  {
   "name": "Buzzsaw",
